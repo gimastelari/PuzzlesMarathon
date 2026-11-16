@@ -365,10 +365,9 @@
     <ul class="nav-links">
       <li><a href="#about">The Show</a></li>
       <li><a href="#tickets">Tickets</a></li>
-      <li><a href="#sponsors">Sponsor</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
     </ul>
-    <a href="#register" class="nav-cta">Get Tickets</a>
+    <a href="events-and-programs.html" class="nav-cta">Past Event</a>
   </div>
 </nav>
 
@@ -385,8 +384,8 @@
         <span class="meta-chip">⏰ Doors <b>5:45 PM</b> · Show <b>7:30 PM</b></span>
       </div>
       <div class="hero-ctas">
-        <a href="#tickets" class="btn btn-primary">Grab a Ticket</a>
-        <a href="#sponsors" class="btn btn-ghost">Become a Sponsor</a>
+        <span class="btn btn-primary" style="opacity:0.55; cursor:default;" aria-disabled="true">This Event Has Passed</span>
+        <a href="events-and-programs.html" class="btn btn-ghost">See Upcoming Events</a>
       </div>
     </div>
   </div>
@@ -434,9 +433,9 @@
 <section class="py light" id="tickets" style="background:linear-gradient(180deg, transparent, rgba(46,196,182,0.05));">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Seats are limited</span>
-      <h2>Pick your ticket.</h2>
-      <p>Register a whole table or grab a seat solo — each table seats 8. Every ticket includes open bar, appetizers, the game show, and a shot at the prize.</p>
+      <span class="eyebrow">Thank you for an amazing night</span>
+      <h2>Ticket sales are closed.</h2>
+      <p>The Puzzles Game Show has already taken place. Here's what was on offer — keep an eye on <a href="events-and-programs.html" style="text-decoration:underline;">Events &amp; Programs</a> for what's next.</p>
     </div>
 
     <div class="ticket-grid" id="ticketGrid">
@@ -451,13 +450,6 @@
           <li>Appetizers</li>
           <li>Game show + 1 prize</li>
         </ul>
-        <div class="qty-row">
-          <div class="qty-control">
-            <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease General Admission quantity">–</button>
-            <span class="qty-val" data-qty="general">0</span>
-            <button type="button" class="qty-btn" data-action="inc" aria-label="Increase General Admission quantity">+</button>
-          </div>
-        </div>
       </div>
 
       <div class="ticket-card featured" data-ticket="table" data-price="640" data-name="Table Deal">
@@ -471,13 +463,6 @@
           <li>Appetizers</li>
           <li>Game show + 1 prize</li>
         </ul>
-        <div class="qty-row">
-          <div class="qty-control">
-            <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease Table Deal quantity">–</button>
-            <span class="qty-val" data-qty="table">0</span>
-            <button type="button" class="qty-btn" data-action="inc" aria-label="Increase Table Deal quantity">+</button>
-          </div>
-        </div>
       </div>
 
       <div class="ticket-card" data-ticket="vip" data-price="100" data-name="VIP Table Seat">
@@ -491,19 +476,12 @@
           <li>Appetizers</li>
           <li>Game show + prize</li>
         </ul>
-        <div class="qty-row">
-          <div class="qty-control">
-            <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease VIP Table Seat quantity">–</button>
-            <span class="qty-val" data-qty="vip">0</span>
-            <button type="button" class="qty-btn" data-action="inc" aria-label="Increase VIP Table Seat quantity">+</button>
-          </div>
-        </div>
       </div>
     </div>
 
     <div class="ticket-summary">
-      <span class="total">Your order: <b id="ticketTotal">$0</b></span>
-      <a href="#register" class="btn btn-primary">Continue to Checkout</a>
+      <span class="total">This event has concluded — thanks to everyone who joined us.</span>
+      <a href="events-and-programs.html" class="btn btn-primary">See Upcoming Events</a>
     </div>
   </div>
 </section>
@@ -512,8 +490,8 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow" style="color:var(--gold);">Fuel the show</span>
-      <h2>Sponsor the Puzzles Game Show.</h2>
-      <p>Your support covers venue costs, accessibility accommodations, and scholarship seats — and puts your name in front of a room full of community. Select a tier below to start your sponsorship.</p>
+      <h2>Thank you to our sponsors.</h2>
+      <p>Sponsorship for the Puzzles Game Show is now closed — these were the tiers available. Your support covered venue costs, accessibility accommodations, and scholarship seats.</p>
     </div>
 
     <div class="sponsor-grid" id="sponsorGrid">
@@ -527,7 +505,6 @@
           <li>Table of 8 VIP seats included</li>
           <li>Vendor/Sponsor Booth</li>
         </ul>
-        <button type="button" class="sponsor-select" data-action="select-sponsor">Select tier</button>
       </div>
       <div class="sponsor-card" data-sponsor="main" data-price="500" data-name="Main Sponsor">
         <span class="sponsor-level">Main Sponsor</span>
@@ -539,7 +516,6 @@
           <li>Table of 4 General Admission seats included</li>
           <li>Vendor Booth</li>
         </ul>
-        <button type="button" class="sponsor-select" data-action="select-sponsor">Select tier</button>
       </div>
       <div class="sponsor-card" data-sponsor="community" data-price="250" data-name="Community Sponsor">
         <span class="sponsor-level">Community</span>
@@ -550,7 +526,6 @@
           <li>Shout-out on our website and Instagram</li>
           <li>Vendor Booth</li>
         </ul>
-        <button type="button" class="sponsor-select" data-action="select-sponsor">Select tier</button>
       </div>
       <div class="sponsor-card" data-sponsor="supporting" data-price="100" data-name="Supporting Sponsor">
         <span class="sponsor-level">Supporting</span>
@@ -560,7 +535,6 @@
           <li>Social media shout-out</li>
           <li>Vendor Booth</li>
         </ul>
-        <button type="button" class="sponsor-select" data-action="select-sponsor">Select tier</button>
       </div>
     </div>
   </div>
@@ -568,136 +542,14 @@
 
 <section class="py light" id="register">
   <div class="wrap">
-    <div class="reg-panel">
+    <div class="reg-panel" style="grid-template-columns:1fr; text-align:center;">
       <div class="reg-side">
-        <h2>Complete your registration.</h2>
-        <p>Review your order, then continue to secure checkout. Sponsoring instead? Use the sponsor form and our team will follow up within 2 business days to finalize logo placement and benefits.</p>
-        <div class="reg-order" id="orderSummary">
-          <div class="reg-order-row"><span>No tickets selected yet</span><span>—</span></div>
-          <div class="reg-order-row total"><span>Total</span><span id="orderTotal">$0</span></div>
+        <h2>This event has concluded.</h2>
+        <p>Thank you to everyone who played, sponsored, and supported the Puzzles Game Show — ticket and sponsorship registration is now closed. For accommodations or questions about a past order, email info@puzzlesmarathon.com.</p>
+        <div style="margin-top:28px;">
+          <a href="events-and-programs.html" class="btn btn-primary">See What's Next</a>
         </div>
       </div>
-
-      <div>
-        <form class="card" id="ticketForm">
-          <h3 style="font-family:var(--display); font-size:16px; color:var(--ink);">Ticket checkout</h3>
-          <div class="field-row">
-            <div class="field">
-              <label for="fname">First name</label>
-              <input type="text" id="fname" name="firstName" required>
-            </div>
-            <div class="field">
-              <label for="lname">Last name</label>
-              <input type="text" id="lname" name="lastName" required>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required>
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone">
-            </div>
-          </div>
-          <div class="field">
-            <label for="access">Accessibility or dietary notes</label>
-            <textarea id="access" name="accessNotes" rows="2" placeholder="Let us know how we can make the night work for you"></textarea>
-          </div>
-          <div class="checkbox-row">
-            <input type="checkbox" id="updates" name="updates">
-            <label for="updates">Keep me posted on future Puzzles Community events</label>
-          </div>
-          <button type="submit" class="btn btn-dark" id="ticketSubmit">Continue to Secure Checkout</button>
-          <p class="form-status" id="ticketStatus"></p>
-          <p class="form-note">You'll be redirected to our secure payment processor to complete your purchase. Ticket sales are final; contact info@puzzlesmarathon.com for accommodations.</p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py light" id="sponsor-form" style="padding-top:0;">
-  <div class="wrap">
-    <div class="reg-panel" style="background:var(--cloud); border:2px solid var(--ink);">
-      <div class="reg-side">
-        <h2 style="color:var(--ink);">Sponsor inquiry.</h2>
-        <p style="color:var(--charcoal-70);">Selected a tier above? It'll show here. Submit your details and our team will send an invoice and logo spec sheet.</p>
-        <div class="reg-order" id="sponsorSummary" style="color:var(--ink); border-color:var(--line);">
-          <div class="reg-order-row" style="opacity:0.75;"><span>No tier selected yet</span><span>—</span></div>
-        </div>
-      </div>
-      <div>
-        <form class="card" id="sponsorForm">
-          <h3 style="font-family:var(--display); font-size:16px; color:var(--ink);">Sponsor details</h3>
-          <div class="field-row">
-            <div class="field">
-              <label for="sOrg">Company / organization</label>
-              <input type="text" id="sOrg" name="organization" required>
-            </div>
-            <div class="field">
-              <label for="sContact">Contact name</label>
-              <input type="text" id="sContact" name="contactName" required>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="sEmail">Email</label>
-              <input type="email" id="sEmail" name="email" required>
-            </div>
-            <div class="field">
-              <label for="sPhone">Phone</label>
-              <input type="tel" id="sPhone" name="phone">
-            </div>
-          </div>
-          <div class="field">
-            <label for="sTier">Sponsorship tier</label>
-            <select id="sTier" name="tier" required>
-              <option value="">Select a tier</option>
-              <option value="presenting">Presenting Sponsor — $2,500</option>
-              <option value="main">Main Sponsor — $500</option>
-              <option value="community">Community Sponsor — $250</option>
-              <option value="supporting">Supporting Sponsor — $100</option>
-              <option value="custom">Custom amount / in-kind</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="sNotes">Notes (in-kind offer, logo files, questions)</label>
-            <textarea id="sNotes" name="notes" rows="3"></textarea>
-          </div>
-          <button type="submit" class="btn btn-dark" id="sponsorSubmit">Submit Sponsor Inquiry</button>
-          <p class="form-status" id="sponsorStatus"></p>
-          <p class="form-note">This sends an inquiry to our team — payment/invoice details follow by email. For same-day sponsorship, email info@puzzlesmarathon.com.</p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="py light" id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Good to know</span>
-      <h2>Questions, answered.</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Is the venue accessible and sensory-friendly?</summary>
-        <p>Yes. Prodigy Athletic Center is wheelchair accessible, and we offer a quiet room, dimmed seating, and noise-reducing headphones on request — just note it during checkout.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Can I buy tickets for a whole team?</summary>
-        <p>Absolutely — you can either purchase a full table deal which offers significant discount or you can increase the quantity on any ticket tier and add your team name during checkout. Tables seat up to 8.</p>
-      </details>
-      <details class="faq-item">
-        <summary>What's the refund policy?</summary>
-        <p>Tickets are final sale, but fully transferable — email us the new attendee's name anytime before the event.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How do sponsorships get invoiced?</summary>
-        <p>After you submit the sponsor form, our team follows up within 2 business days with an invoice and secure payment link, or ACH/check instructions on request.</p>
-      </details>
     </div>
   </div>
 </section>
@@ -718,30 +570,6 @@
 </footer>
 
 <script>
-/* =========================================================
-   EDIT ME — payment + form configuration
-   =========================================================
-   This page has no backend of its own. Wire it up to your
-   real payment processor and inbox before going live:
-
-   1) STRIPE PAYMENT LINKS (tickets)
-      Create one Stripe Payment Link per ticket type (or one
-      link with adjustable quantity/price via line items using
-      Stripe Checkout + a small serverless function, matching
-      the puzzlesmarathon.com setup). Paste the base links below.
-      For a no-code option, Stripe Payment Links support a
-      `?quantity=` and `prefilled_email=` query param.
-
-   2) FORMSPREE ENDPOINT (sponsor inquiries + registration
-      details) — same pattern used on puzzlesmarathon.com.
-      Replace YOUR_FORM_ID with your Formspree form ID.
-   ========================================================= */
-  const CONFIG = {
-    backend: "https://puzzles-marathon-backend.onrender.com",
-    formspreeTicketsEndpoint:  "https://formspree.io/f/mgogeeok",
-    formspreeSponsorEndpoint:  "https://formspree.io/f/xojgqqje",
-  };
-
   // ---------- Marquee bulbs ----------
   // Traces the *actual* rendered perimeter of the frame (in pixels,
   // measured live) so bulbs land evenly on all four sides regardless
@@ -786,209 +614,6 @@
     }
   })();
 
-  // ---------- Ticket quantities ----------
-  const ticketState = { general: 0, table: 0, vip: 0 };
-  const ticketMeta = {
-    general: { price: 90,  name: "General Admission" },
-    table:   { price: 640, name: "Table Deal" },
-    vip:     { price: 100, name: "VIP Table Seat" },
-  };
-
-  document.getElementById('ticketGrid').addEventListener('click', (e) => {
-    const btn = e.target.closest('.qty-btn');
-    if(!btn) return;
-    const card = btn.closest('.ticket-card');
-    const key = card.dataset.ticket;
-    const delta = btn.dataset.action === 'inc' ? 1 : -1;
-    ticketState[key] = Math.max(0, Math.min(10, ticketState[key] + delta));
-    card.querySelector('.qty-val').textContent = ticketState[key];
-    renderTicketTotals();
-  });
-
-  function renderTicketTotals(){
-    let total = 0;
-    const lines = [];
-    Object.keys(ticketState).forEach(key => {
-      const qty = ticketState[key];
-      if(qty > 0){
-        const lineTotal = qty * ticketMeta[key].price;
-        total += lineTotal;
-        lines.push(`${qty} × ${ticketMeta[key].name} — $${lineTotal}`);
-      }
-    });
-    document.getElementById('ticketTotal').textContent = '$' + total;
-    document.getElementById('orderTotal').textContent = '$' + total;
-
-    const summary = document.getElementById('orderSummary');
-    summary.innerHTML = '';
-    if(lines.length === 0){
-      summary.innerHTML = '<div class="reg-order-row"><span>No tickets selected yet</span><span>—</span></div>';
-    } else {
-      lines.forEach(l => {
-        const [qtyPart, pricePart] = l.split(' — ');
-        const row = document.createElement('div');
-        row.className = 'reg-order-row';
-        row.innerHTML = `<span>${qtyPart}</span><span>${pricePart}</span>`;
-        summary.appendChild(row);
-      });
-    }
-    const totalRow = document.createElement('div');
-    totalRow.className = 'reg-order-row total';
-    totalRow.innerHTML = `<span>Total</span><span>$${total}</span>`;
-    summary.appendChild(totalRow);
-  }
-
-  // ---------- Sponsor tier selection ----------
-  let selectedSponsor = null;
-  document.getElementById('sponsorGrid').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-action="select-sponsor"]');
-    if(!btn) return;
-    const card = btn.closest('.sponsor-card');
-    document.querySelectorAll('.sponsor-select').forEach(b => {
-      b.setAttribute('aria-pressed','false');
-      b.textContent = 'Select tier';
-    });
-    btn.setAttribute('aria-pressed','true');
-    btn.textContent = 'Selected ✓';
-    selectedSponsor = { key: card.dataset.sponsor, name: card.dataset.name, price: card.dataset.price };
-
-    document.getElementById('sTier').value = selectedSponsor.key;
-    const summary = document.getElementById('sponsorSummary');
-    summary.innerHTML = `<div class="reg-order-row"><span>${selectedSponsor.name}</span><span>$${Number(selectedSponsor.price).toLocaleString()}</span></div>`;
-    document.getElementById('sponsor-form').scrollIntoView({ behavior:'smooth', block:'start' });
-  });
-
-  document.getElementById('sTier').addEventListener('change', (e) => {
-    const val = e.target.value;
-    if(!val){ return; }
-    document.querySelectorAll('.sponsor-select').forEach(b => {
-      const card = b.closest('.sponsor-card');
-      const match = card && card.dataset.sponsor === val;
-      b.setAttribute('aria-pressed', match ? 'true' : 'false');
-      b.textContent = match ? 'Selected ✓' : 'Select tier';
-    });
-  });
-
-  // ---------- Ticket checkout submit ----------
-  document.getElementById('ticketForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('ticketStatus');
-    const submitBtn = document.getElementById('ticketSubmit');
-    const totalQty = Object.values(ticketState).reduce((a,b) => a+b, 0);
-
-    if(totalQty === 0){
-      status.textContent = 'Select at least one ticket above before checking out.';
-      status.className = 'form-status err';
-      document.getElementById('tickets').scrollIntoView({ behavior:'smooth' });
-      return;
-    }
-
-    const form = e.target;
-    const payload = {
-      name: `${form.firstName.value} ${form.lastName.value}`.trim(),
-      firstName: form.firstName.value,
-      lastName: form.lastName.value,
-      email: form.email.value,
-      phone: form.phone.value,
-      accessNotes: form.accessNotes.value,
-      updates: form.updates.checked,
-      tickets: ticketState,
-      formspreeUrl: CONFIG.formspreeTicketsEndpoint,
-    };
-
-    submitBtn.disabled = true;
-    status.textContent = 'Saving your details…';
-    status.className = 'form-status';
-
-    try{
-      // 1) Save the registration so it's tied to a payment record
-      const saveRes = await fetch(`${CONFIG.backend}/save-registration`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'gameshow_tickets', data: payload }),
-      });
-      if(!saveRes.ok) throw new Error('save-failed');
-      const { registrationId } = await saveRes.json();
-      if(!registrationId) throw new Error('no-registration-id');
-
-      // 2) Create a Stripe Checkout session for the exact cart (handles
-      //    mixed ticket types + quantities as separate line items)
-      status.textContent = 'Redirecting to secure checkout…';
-      status.className = 'form-status ok';
-
-      const sessionRes = await fetch(`${CONFIG.backend}/create-gameshow-tickets-session`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ registrationId, tickets: ticketState }),
-      });
-      const { url } = await sessionRes.json();
-      if(!url) throw new Error('no-checkout-url');
-
-      window.location.href = url;
-    }catch(err){
-      console.error('Ticket checkout failed', err);
-      status.textContent = 'Something went wrong — please try again or email info@puzzlesmarathon.com.';
-      status.className = 'form-status err';
-      submitBtn.disabled = false;
-    }
-  });
-
-  // ---------- Sponsor form submit ----------
-  document.getElementById('sponsorForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('sponsorStatus');
-    const submitBtn = document.getElementById('sponsorSubmit');
-    const form = e.target;
-
-    if(!form.tier.value){
-      status.textContent = 'Please select a sponsorship tier.';
-      status.className = 'form-status err';
-      return;
-    }
-
-    const payload = {
-      organization: form.organization.value,
-      contactName: form.contactName.value,
-      email: form.email.value,
-      phone: form.phone.value,
-      tier: form.tier.value,
-      notes: form.notes.value,
-      formspreeUrl: CONFIG.formspreeSponsorEndpoint,
-    };
-
-    submitBtn.disabled = true;
-    status.textContent = 'Saving your details…';
-    status.className = 'form-status';
-
-    try{
-      const saveRes = await fetch(`${CONFIG.backend}/save-registration`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'gameshow_sponsor', data: payload }),
-      });
-      if(!saveRes.ok) throw new Error('save-failed');
-      const { registrationId } = await saveRes.json();
-      if(!registrationId) throw new Error('no-registration-id');
-
-      status.textContent = 'Redirecting to secure checkout…';
-      status.className = 'form-status ok';
-
-      const sessionRes = await fetch(`${CONFIG.backend}/create-gameshow-sponsor-session`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ registrationId, tier: form.tier.value }),
-      });
-      const { url } = await sessionRes.json();
-      if(!url) throw new Error('no-checkout-url');
-
-      window.location.href = url;
-    }catch(err){
-      console.error('Sponsor checkout failed', err);
-      status.textContent = 'Something went wrong — email info@puzzlesmarathon.com directly.';
-      status.className = 'form-status err';
-      submitBtn.disabled = false;
-    }
-  });
 </script>
 </body>
 </html>

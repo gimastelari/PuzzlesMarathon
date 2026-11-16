@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Puzzles 5K Festival 2027 — Coming Soon</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{ font-family:'Poppins',sans-serif; }
+
+    body{
+      background:#fffdf8;
+      color:#16324F;
+      overflow-x:hidden;
+    }
+
+    h1,h2{ font-family:'Fredoka',sans-serif; }
+
+    .floating-puzzle{
+      position:absolute;
+      opacity:0.08;
+      z-index:0;
+      pointer-events:none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================= -->
+  <!-- HEADER -->
+  <!-- ========================================= -->
+  <header class="bg-[#0B3C6D] py-5 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 flex justify-center items-center">
+      <a href="index.html">
+        <img src="assets/img/logo.png" alt="Puzzles Logo" class="h-16 w-auto object-contain">
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================= -->
+  <!-- COMING SOON -->
+  <!-- ========================================= -->
+  <section class="relative min-h-[75vh] flex items-center justify-center px-6 py-20 overflow-hidden">
+
+    <div class="floating-puzzle top-10 left-10 text-[160px]">🧩</div>
+    <div class="floating-puzzle bottom-10 right-10 text-[160px]">🧩</div>
+
+    <div class="relative z-10 max-w-xl w-full text-center bg-white rounded-[28px] shadow-xl p-10 md:p-14">
+
+      <p class="uppercase tracking-[0.2em] font-semibold text-sm text-[#0B3C6D]">2027</p>
+
+      <h1 class="mt-4 text-4xl md:text-5xl font-bold text-[#0B3C6D]">
+        Puzzles 5K Festival
+      </h1>
+
+      <p class="mt-6 text-2xl font-semibold text-[#D84B4B]">
+        Coming Soon
+      </p>
+
+      <p class="mt-6 text-gray-600 leading-relaxed">
+        We're planning our next community 5K festival for 2027. Date, location,
+        and registration details will be announced here as soon as they're ready —
+        check back soon or follow our other events in the meantime.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-5 mt-10">
+
+        <a href="events-and-programs.html"
+           class="bg-[#0B3C6D] hover:bg-[#072746] text-white px-8 py-4 rounded-full font-semibold transition">
+          See Current Events
+        </a>
+
+        <a href="index.html"
+           class="bg-[#8ED1FF] hover:bg-[#76c4f7] text-[#0B3C6D] px-8 py-4 rounded-full font-semibold transition">
+          Back to Home
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>

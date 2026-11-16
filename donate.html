@@ -11,25 +11,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root{
+      --navy:      #0B3C6D;
+      --navy-dark: #072746;
+      --blue:      #2F6FCB;
+      --blue-dark: #2558A6;
+      --sky:       #EAF4FF;
+      --red:       #D93A31;
+      --yellow:    #F2B705;
+      --green:     #2FA84F;
+      --cream:     #FFFDF8;
+      --ink:       #16324F;
+      --ink-soft:  #5B7085;
+      --r-sm: 14px; --r-md: 20px; --r-lg: 28px;
+      --shadow-sm: 0 2px 10px rgba(11,60,109,.06);
+      --shadow-md: 0 10px 28px rgba(11,60,109,.10);
+      --shadow-lg: 0 20px 48px rgba(11,60,109,.14);
+    }
     * { font-family: 'Poppins', sans-serif; }
-    body { background: #fffdf8; color: #16324F; overflow-x: hidden; }
+    body { background: var(--cream); color: var(--ink); overflow-x: hidden; }
     h1, h2, h3, h4 { font-family: 'Fredoka', sans-serif; }
     html { scroll-behavior: smooth; }
 
     .form-input {
       width: 100%;
       padding: 16px;
-      border-radius: 18px;
-      border: 1px solid #d6d6d6;
+      border-radius: var(--r-md);
+      border: 1px solid #E5DFD2;
       outline: none;
       background: #fff;
       font-family: 'Poppins', sans-serif;
       font-size: 0.95rem;
     }
-    .form-input:focus { border-color: #0B3C6D; }
+    .form-input:focus { border-color: var(--blue); }
 
     .donate-btn {
-      background: #0B3C6D;
+      background: var(--blue);
       color: white;
       padding: 16px 28px;
       border-radius: 999px;
@@ -41,11 +58,11 @@
       font-size: 1rem;
       font-family: 'Poppins', sans-serif;
     }
-    .donate-btn:hover { background: #072746; }
+    .donate-btn:hover { background: var(--blue-dark); }
 
     .amount-chip {
-      border: 2px solid #0B3C6D;
-      color: #0B3C6D;
+      border: 2px solid var(--blue);
+      color: var(--blue);
       padding: 10px 20px;
       border-radius: 999px;
       font-weight: 600;
@@ -56,19 +73,20 @@
     }
     .amount-chip:hover,
     .amount-chip.selected {
-      background: #0B3C6D;
+      background: var(--blue);
       color: white;
     }
 
     .impact-card {
       background: white;
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
       padding: 2rem;
       text-align: center;
       transition: 0.3s ease;
     }
     .impact-card:hover { transform: translateY(-6px); }
+    .footer-link:hover{ color: var(--blue); }
   </style>
 </head>
 
@@ -83,7 +101,7 @@
         <img src="assets/img/logo.png" class="h-16 object-contain">
       </a>
       <a href="index.html"
-         class="bg-[#8ED1FF] text-[#0B3C6D] px-6 py-3 rounded-full font-bold">
+         class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-3 rounded-full font-bold transition">
         Back to Home
       </a>
     </div>
@@ -92,13 +110,13 @@
   <!-- ========================================= -->
   <!-- HERO -->
   <!-- ========================================= -->
-  <section class="py-24 px-6 text-center bg-[#F7FBFF]">
+  <section class="py-24 px-6 text-center bg-[#EAF4FF]">
     <div class="max-w-3xl mx-auto">
       <div class="text-5xl mb-6">💙</div>
       <h1 class="text-6xl font-bold text-[#0B3C6D] leading-tight">
         Support Our Mission
       </h1>
-      <p class="mt-6 text-xl text-gray-600 leading-relaxed">
+      <p class="mt-6 text-xl text-[#5B7085] leading-relaxed">
         Your donation helps fund inclusive programs, community events, and
         accessibility resources for neurodivergent and autistic individuals.
         Every contribution — big or small — makes a real difference.
@@ -114,7 +132,7 @@
 
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold text-[#0B3C6D]">Your Gift In Action</h2>
-        <p class="mt-4 text-gray-600">See how donations directly power our community programs.</p>
+        <p class="mt-4 text-[#5B7085]">See how donations directly power our community programs.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -122,7 +140,7 @@
         <div class="impact-card">
           <div class="text-4xl mb-4">🌱</div>
           <h3 class="text-2xl font-bold text-[#0B3C6D] mb-2">$25</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
+          <p class="text-[#5B7085] text-sm leading-relaxed">
             Supplies seeds, soil, and tools for one participant in our Gardening Program.
           </p>
         </div>
@@ -130,7 +148,7 @@
         <div class="impact-card">
           <div class="text-4xl mb-4">🎽</div>
           <h3 class="text-2xl font-bold text-[#0B3C6D] mb-2">$50</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
+          <p class="text-[#5B7085] text-sm leading-relaxed">
             Sponsors a participant's registration for the Puzzles 5K & Festival.
           </p>
         </div>
@@ -138,7 +156,7 @@
         <div class="impact-card">
           <div class="text-4xl mb-4">🧩</div>
           <h3 class="text-2xl font-bold text-[#0B3C6D] mb-2">$100</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
+          <p class="text-[#5B7085] text-sm leading-relaxed">
             Funds sensory-friendly materials and accessibility resources for a program session.
           </p>
         </div>
@@ -146,7 +164,7 @@
         <div class="impact-card">
           <div class="text-4xl mb-4">🌟</div>
           <h3 class="text-2xl font-bold text-[#0B3C6D] mb-2">$250+</h3>
-          <p class="text-gray-600 text-sm leading-relaxed">
+          <p class="text-[#5B7085] text-sm leading-relaxed">
             Helps sponsor an entire community event, bringing dozens of families together.
           </p>
         </div>
@@ -158,12 +176,12 @@
   <!-- ========================================= -->
   <!-- DONATION FORM -->
   <!-- ========================================= -->
-  <section class="py-20 px-6 bg-[#F7FBFF]">
+  <section class="py-20 px-6 bg-[#EAF4FF]">
     <div class="max-w-xl mx-auto">
 
       <div class="text-center mb-12">
         <h2 class="text-4xl font-bold text-[#0B3C6D]">Make a Donation</h2>
-        <p class="mt-4 text-gray-600">Choose an amount or enter your own below.</p>
+        <p class="mt-4 text-[#5B7085]">Choose an amount or enter your own below.</p>
       </div>
 
       <div class="bg-white rounded-3xl shadow-xl p-10 space-y-6">
@@ -184,7 +202,7 @@
         <div>
           <label class="font-semibold block mb-3">Or Enter a Custom Amount (USD)</label>
           <div class="relative">
-            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
+            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#5B7085] font-semibold">$</span>
             <input
               type="number"
               id="donationAmount"
@@ -217,14 +235,14 @@
 
         <!-- Message -->
         <div>
-          <label class="font-semibold block mb-3">Leave a Message <span class="text-gray-400 font-normal">(optional)</span></label>
+          <label class="font-semibold block mb-3">Leave a Message <span class="text-[#8A9BAA] font-normal">(optional)</span></label>
           <textarea id="donorMessage" name="message" rows="4" class="form-input" placeholder="Share why you're supporting Puzzles…"></textarea>
         </div>
 
         <!-- Summary -->
-        <div id="donateSummary" class="bg-[#F0F8FF] rounded-2xl p-5 hidden">
+        <div id="donateSummary" class="bg-[#EAF4FF] rounded-2xl p-5 hidden">
           <p class="font-semibold text-[#0B3C6D]">Donation Summary</p>
-          <p id="donateSummaryText" class="mt-1 text-gray-700 text-lg font-bold"></p>
+          <p id="donateSummaryText" class="mt-1 text-[#5B7085] text-lg font-bold"></p>
         </div>
 
         <!-- Submit -->
@@ -234,7 +252,7 @@
           </button>
         </div>
 
-        <p class="text-center text-sm text-gray-400">
+        <p class="text-center text-sm text-[#8A9BAA]">
           Secure payment powered by Stripe. You'll receive a receipt by email.
         </p>
 
@@ -245,15 +263,51 @@
   <!-- ========================================= -->
   <!-- FOOTER -->
   <!-- ========================================= -->
-  <footer class="bg-[#0B3C6D] text-white py-20">
-    <div class="max-w-7xl mx-auto px-6 text-center">
-      <img src="assets/img/logo.png" class="h-20 mx-auto mb-8">
-      <p class="text-white/80 max-w-2xl mx-auto leading-relaxed">
-        Puzzles is dedicated to building a more inclusive world for neurodivergent
-        and autistic individuals through community programs, accessibility,
-        education, and meaningful experiences.
-      </p>
-      <p class="mt-8 text-white/50 text-sm">© 2026 Puzzles Community</p>
+  <footer class="bg-[#0B3C6D] text-white py-24">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 gap-16">
+
+      <div>
+        <h3 class="text-3xl font-bold mb-6">PUZZLES</h3>
+        <p class="text-white/80 leading-relaxed">
+          Puzzles is dedicated to building a more inclusive world for
+          neurodivergent and autistic individuals through community,
+          accessibility, education, awareness, and meaningful experiences.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-2xl font-bold mb-6">Quick Links</h4>
+        <div class="flex flex-col gap-4">
+          <a href="events-and-programs.html" class="footer-link transition">Programs</a>
+          <a href="events-and-programs.html" class="footer-link transition">Events</a>
+          <a href="about.html" class="footer-link transition">About Us</a>
+          <a href="donate.html" class="footer-link transition">Donate</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-2xl font-bold mb-6">Connect</h4>
+        <div class="flex flex-col gap-4">
+          <a href="get-involved.html" class="footer-link transition">Get Involved</a>
+          <a href="volunteer.html" class="footer-link transition">Volunteer Opportunities</a>
+          <a href="join-the-community.html" class="footer-link transition">Join the Community</a>
+          <a href="#" class="footer-link transition">Instagram</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-2xl font-bold mb-6">Join Our Email List</h4>
+        <p class="text-white/80 mb-6">
+          Stay informed on events, programs, and community updates.
+        </p>
+        <div class="flex flex-col gap-4">
+          <input type="email" placeholder="Enter your email" class="px-5 py-4 rounded-full text-black outline-none">
+          <button class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-4 rounded-full font-bold transition">
+            Subscribe
+          </button>
+        </div>
+      </div>
+
     </div>
   </footer>
 

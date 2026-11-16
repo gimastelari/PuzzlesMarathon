@@ -11,12 +11,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    :root{
+      --navy:      #0B3C6D;
+      --navy-dark: #072746;
+      --blue:      #2F6FCB;
+      --blue-dark: #2558A6;
+      --blue-light:#8FC2F2;
+      --sky:       #EAF4FF;
+      --red:       #D93A31;
+      --yellow:    #F2B705;
+      --green:     #2FA84F;
+      --cream:     #FFFDF8;
+      --ink:       #16324F;
+      --ink-soft:  #5B7085;
+      --r-sm: 14px; --r-md: 20px; --r-lg: 28px;
+      --shadow-sm: 0 2px 10px rgba(11,60,109,.06);
+      --shadow-md: 0 10px 28px rgba(11,60,109,.10);
+      --shadow-lg: 0 20px 48px rgba(11,60,109,.14);
+    }
     * { font-family: 'Poppins', sans-serif; box-sizing: border-box; }
-    body { background: #fffdf8; color: #16324F; margin: 0; }
+    body { background: var(--cream); color: var(--ink); margin: 0; }
     h1, h2, h3, h4 { font-family: 'Fredoka', sans-serif; }
 
+    .footer-link:hover{ color: var(--blue); }
+
     .status-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .dot-live { background: #2FA84F; }
+    .dot-live { background: var(--green); }
     .dot-past { background: #A3A3A3; }
 
     .event-row {
@@ -33,11 +53,12 @@
       padding: 4px 12px;
       border-radius: 999px;
     }
-    .tag-upcoming { background: #E7F3FF; color: #0B3C6D; }
+    .tag-upcoming { background: var(--sky); color: var(--navy); }
     .tag-past { background: #F0F0F0; color: #6B6B6B; }
+    .tag-soldout { background: #FBE7E5; color: var(--red); }
 
     .thumb {
-      border-radius: 16px;
+      border-radius: var(--r-md);
       object-fit: cover;
     }
   </style>
@@ -45,15 +66,29 @@
 
 <body>
 
+  <!-- ========================================= -->
+  <!-- HEADER -->
+  <!-- ========================================= -->
+  <header class="bg-[#0B3C6D] py-5 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <a href="index.html">
+        <img src="assets/img/logo.png" class="h-16 object-contain">
+      </a>
+      <a href="index.html"
+         class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-3 rounded-full font-bold transition">
+        Back to Home
+      </a>
+    </div>
+  </header>
+
   <main class="max-w-5xl mx-auto px-6 pt-16 pb-28">
 
     <!-- ========================================= -->
     <!-- PAGE TITLE -->
     <!-- ========================================= -->
     <div class="mb-16">
-      <a href="index.html" class="text-sm font-semibold text-[#0B3C6D]/60 hover:text-[#0B3C6D] transition">← Back to Home</a>
-      <h1 class="text-4xl md:text-5xl font-bold text-[#0B3C6D] mt-4">Events & Programs</h1>
-      <p class="mt-3 text-gray-600 text-lg max-w-2xl">
+      <h1 class="text-4xl md:text-5xl font-bold text-[#0B3C6D]">Events & Programs</h1>
+      <p class="mt-3 text-[#5B7085] text-lg max-w-2xl">
         Everything Puzzles Community is hosting — what's coming up, and what we've already done together.
       </p>
     </div>
@@ -74,38 +109,26 @@
           <img src="https://images.unsplash.com/photo-1480930700499-dc44aa7cb2cf?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='assets/img/volunteer.jpg'" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0" alt="Holiday Wreath Making Class">
           <div class="flex-1">
             <span class="tag tag-upcoming">November 2026</span>
+            <span class="tag tag-soldout ml-2">Sold Out</span>
             <h3 class="text-2xl font-bold text-[#16324F] mt-3">Holiday Wreath Making Class</h3>
-            <p class="mt-2 text-gray-600 leading-relaxed">
-              Make and decorate your own wreath with the head gardener from Steck's Nursery, plus hot chocolate, music, and giveaways. Nov 14 at LEAD Danbury or Nov 21 at Steck's Nursery, Bethel. Early bird $15 through Oct 18.
+            <p class="mt-2 text-[#5B7085] leading-relaxed">
+              Make and decorate your own wreath with the head gardener from Steck's Nursery, plus hot chocolate, music, and giveaways. Nov 14 at LEAD Danbury or Nov 21 at Steck's Nursery, Bethel. Both sessions are at full capacity.
             </p>
           </div>
-          <span class="text-[#D84B4B] font-bold text-2xl flex-shrink-0">›</span>
+          <span class="text-[#8A9BAA] font-bold text-2xl flex-shrink-0">›</span>
         </a>
 
-        <!-- GARDENING PROGRAM -->
-        <a href="gardening.html" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
-          <img src="assets/img/donate.jpg" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0" alt="Gardening Program">
+        <!-- PUZZLES 5K FESTIVAL 2027 -->
+        <a href="puzzles-5k-2027.html" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
+          <img src="assets/img/One_Piece_Closer.jpeg" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0" alt="Puzzles 5K Festival 2027">
           <div class="flex-1">
-            <span class="tag tag-upcoming">Summer 2026</span>
-            <h3 class="text-2xl font-bold text-[#16324F] mt-3">Gardening Program</h3>
-            <p class="mt-2 text-gray-600 leading-relaxed">
-              4 weeks of hands-on planting, tending, and harvesting — building confidence and community. Aug 23 – Sep 14, Danbury CT.
+            <span class="tag tag-upcoming">2027</span>
+            <h3 class="text-2xl font-bold text-[#16324F] mt-3">Puzzles 5K Festival 2027</h3>
+            <p class="mt-2 text-[#5B7085] leading-relaxed">
+              Planning is underway for our next community 5K festival. Details on date, location, and registration are on the way.
             </p>
           </div>
-          <span class="text-[#D84B4B] font-bold text-2xl flex-shrink-0">›</span>
-        </a>
-
-        <!-- GAME SHOW -->
-        <a href="game-show.html" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
-          <img src="assets/img/partner.jpg" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0" alt="Game Show">
-          <div class="flex-1">
-            <span class="tag tag-upcoming">Fall 2026</span>
-            <h3 class="text-2xl font-bold text-[#16324F] mt-3">Game Show</h3>
-            <p class="mt-2 text-gray-600 leading-relaxed">
-              A live community game show fundraiser — friendly competition for a good cause. Date & location coming soon.
-            </p>
-          </div>
-          <span class="text-[#D84B4B] font-bold text-2xl flex-shrink-0">›</span>
+          <span class="text-[#D93A31] font-bold text-2xl flex-shrink-0">›</span>
         </a>
       </div>
     </section>
@@ -120,22 +143,112 @@
       </div>
 
       <div>
+        <!-- GAME SHOW -->
+        <a href="game-show.html" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
+          <img src="assets/img/partner.jpg" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0 opacity-90" alt="Game Show">
+          <div class="flex-1">
+            <span class="tag tag-past">Fall 2026</span>
+            <h3 class="text-2xl font-bold text-[#16324F] mt-3">Game Show</h3>
+            <p class="mt-2 text-[#5B7085] leading-relaxed">
+              A live community game show fundraiser — friendly competition for a good cause.
+            </p>
+          </div>
+          <span class="text-[#8A9BAA] font-bold text-2xl flex-shrink-0">›</span>
+        </a>
+
+        <!-- HALLOWEEN COMMUNITY EVENT -->
+        <a href="#" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
+          <img src="assets/img/rec_dep_logo.png" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0 opacity-90 bg-[#EAF4FF] p-2" alt="Halloween Community Event">
+          <div class="flex-1">
+            <span class="tag tag-past">October 2026</span>
+            <h3 class="text-2xl font-bold text-[#16324F] mt-3">Halloween Community Event</h3>
+            <p class="mt-2 text-[#5B7085] leading-relaxed">
+              About 500 families joined us on Oct 24 for a day of costumes, games, and community spirit, in partnership with the Danbury Recreation Department and the Danbury PAL.
+            </p>
+          </div>
+          <span class="text-[#8A9BAA] font-bold text-2xl flex-shrink-0">›</span>
+        </a>
+
+        <!-- GARDENING PROGRAM -->
+        <a href="gardening.html" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
+          <img src="assets/img/donate.jpg" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0 opacity-90" alt="Gardening Program">
+          <div class="flex-1">
+            <span class="tag tag-past">Summer 2026</span>
+            <h3 class="text-2xl font-bold text-[#16324F] mt-3">Gardening Program</h3>
+            <p class="mt-2 text-[#5B7085] leading-relaxed">
+              4 weeks of hands-on planting, tending, and harvesting — building confidence and community. Aug 23 – Sep 14, Danbury CT.
+            </p>
+          </div>
+          <span class="text-[#8A9BAA] font-bold text-2xl flex-shrink-0">›</span>
+        </a>
+
         <!-- PUZZLES 5K FESTIVAL -->
         <a href="#" class="event-row flex flex-col sm:flex-row gap-6 py-8 items-center">
           <img src="assets/img/One_Piece_Closer.jpeg" class="thumb w-full sm:w-40 h-40 sm:h-28 flex-shrink-0 opacity-90" alt="Puzzles 5K Festival">
           <div class="flex-1">
             <span class="tag tag-past">April 2026</span>
             <h3 class="text-2xl font-bold text-[#16324F] mt-3">Puzzles 5K Festival</h3>
-            <p class="mt-2 text-gray-600 leading-relaxed">
+            <p class="mt-2 text-[#5B7085] leading-relaxed">
               Our first-ever community festival — nearly 800 runners joined to support autism awareness.
             </p>
           </div>
-          <span class="text-gray-400 font-bold text-2xl flex-shrink-0">›</span>
+          <span class="text-[#8A9BAA] font-bold text-2xl flex-shrink-0">›</span>
         </a>
       </div>
     </section>
 
   </main>
+
+  <!-- ========================================= -->
+  <!-- FOOTER -->
+  <!-- ========================================= -->
+  <footer class="bg-[#0B3C6D] text-white py-24">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 gap-16">
+
+      <div>
+        <h3 class="text-3xl font-bold mb-6">PUZZLES</h3>
+        <p class="text-white/80 leading-relaxed">
+          Puzzles is dedicated to building a more inclusive world for
+          neurodivergent and autistic individuals through community,
+          accessibility, education, awareness, and meaningful experiences.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-2xl font-bold mb-6">Quick Links</h4>
+        <div class="flex flex-col gap-4">
+          <a href="events-and-programs.html" class="footer-link transition">Programs</a>
+          <a href="events-and-programs.html" class="footer-link transition">Events</a>
+          <a href="about.html" class="footer-link transition">About Us</a>
+          <a href="donate.html" class="footer-link transition">Donate</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-2xl font-bold mb-6">Connect</h4>
+        <div class="flex flex-col gap-4">
+          <a href="get-involved.html" class="footer-link transition">Get Involved</a>
+          <a href="volunteer.html" class="footer-link transition">Volunteer Opportunities</a>
+          <a href="join-the-community.html" class="footer-link transition">Join the Community</a>
+          <a href="#" class="footer-link transition">Instagram</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-2xl font-bold mb-6">Join Our Email List</h4>
+        <p class="text-white/80 mb-6">
+          Stay informed on events, programs, and community updates.
+        </p>
+        <div class="flex flex-col gap-4">
+          <input type="email" placeholder="Enter your email" class="px-5 py-4 rounded-full text-black outline-none">
+          <button class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-4 rounded-full font-bold transition">
+            Subscribe
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
 
 </body>
 </html>

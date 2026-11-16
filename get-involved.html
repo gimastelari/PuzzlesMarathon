@@ -17,14 +17,33 @@
 
   <style>
 
+    :root{
+      --navy:      #0B3C6D;
+      --navy-dark: #072746;
+      --blue:      #2F6FCB;
+      --blue-dark: #2558A6;
+      --blue-light:#8FC2F2;
+      --sky:       #EAF4FF;
+      --red:       #D93A31;
+      --yellow:    #F2B705;
+      --green:     #2FA84F;
+      --cream:     #FFFDF8;
+      --ink:       #16324F;
+      --ink-soft:  #5B7085;
+      --r-sm: 14px; --r-md: 20px; --r-lg: 28px;
+      --shadow-sm: 0 2px 10px rgba(11,60,109,.06);
+      --shadow-md: 0 10px 28px rgba(11,60,109,.10);
+      --shadow-lg: 0 20px 48px rgba(11,60,109,.14);
+    }
+
     *{
       font-family:'Poppins',sans-serif;
     }
 
     body{
-      background:#fffdf8;
+      background:var(--cream);
       overflow-x:hidden;
-      color:#16324F;
+      color:var(--ink);
     }
 
     h1,h2,h3,h4{
@@ -35,34 +54,49 @@
       scroll-behavior:smooth;
     }
 
-    .floating-puzzle{
-      position:absolute;
-      opacity:0.08;
-      z-index:0;
-      pointer-events:none;
-    }
-
     .footer-link:hover{
-      color:#8ED1FF;
+      color:var(--blue);
     }
 
     .page-hero{
-      background:#0B3C6D;
+      background:var(--navy);
       position:relative;
       overflow:hidden;
     }
 
+    .page-hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      border-radius:50%;
+      background:rgba(47,111,203,0.14);
+      top:-220px;
+      right:-160px;
+    }
+
+    .page-hero::after{
+      content:'';
+      position:absolute;
+      width:360px;
+      height:360px;
+      border-radius:50%;
+      background:rgba(47,111,203,0.08);
+      bottom:-120px;
+      left:-100px;
+    }
+
     .form-card{
       background:white;
-      border-radius:30px;
-      box-shadow:0 20px 40px rgba(0,0,0,0.08);
+      border-radius:var(--r-lg);
+      box-shadow:var(--shadow-lg);
       padding:50px;
     }
 
     .form-label{
       display:block;
       font-weight:600;
-      color:#0B3C6D;
+      color:var(--navy);
       margin-bottom:8px;
     }
 
@@ -70,19 +104,19 @@
     .form-select,
     .form-textarea{
       width:100%;
-      border:2px solid #E5E7EB;
-      border-radius:16px;
+      border:2px solid #E5DFD2;
+      border-radius:var(--r-md);
       padding:14px 18px;
       outline:none;
       transition:0.25s ease;
       background:#FAF8F3;
-      color:#16324F;
+      color:var(--ink);
     }
 
     .form-input:focus,
     .form-select:focus,
     .form-textarea:focus{
-      border-color:#8ED1FF;
+      border-color:var(--blue);
       background:white;
     }
 
@@ -91,20 +125,20 @@
       align-items:center;
       gap:10px;
       background:#FAF8F3;
-      border:2px solid #E5E7EB;
-      border-radius:16px;
+      border:2px solid #E5DFD2;
+      border-radius:var(--r-md);
       padding:12px 16px;
       cursor:pointer;
       transition:0.2s ease;
     }
 
     .radio-pill:has(input:checked){
-      border-color:#8ED1FF;
-      background:#F0F9FF;
+      border-color:var(--blue);
+      background:var(--sky);
     }
 
     .submit-btn{
-      background:#0B3C6D;
+      background:var(--blue);
       color:white;
       font-weight:700;
       border-radius:9999px;
@@ -113,7 +147,7 @@
     }
 
     .submit-btn:hover{
-      background:#072746;
+      background:var(--blue-dark);
       transform:translateY(-2px);
     }
 
@@ -130,9 +164,13 @@
 
     .perk-card{
       background:#FAF8F3;
-      border-radius:24px;
+      border-radius:var(--r-lg);
       padding:28px;
+      border-top:4px solid var(--blue);
     }
+
+    .perk-card:nth-child(2){ border-top-color:var(--yellow); }
+    .perk-card:nth-child(3){ border-top-color:var(--green); }
 
   </style>
 </head>
@@ -152,7 +190,7 @@
       </a>
 
       <a href="index.html"
-         class="absolute right-6 text-white/80 hover:text-[#8ED1FF] font-semibold transition hidden sm:block">
+         class="absolute right-6 text-white/80 hover:text-[#8FC2F2] font-semibold transition hidden sm:block">
         ← Back to Home
       </a>
 
@@ -166,11 +204,9 @@
 
   <section class="page-hero py-24 px-6 text-center">
 
-    <div class="floating-puzzle top-0 left-0 text-[200px]">🧩</div>
-
     <div class="max-w-3xl mx-auto relative z-10">
 
-      <p class="text-[#8ED1FF] uppercase tracking-[0.2em] font-semibold text-sm mb-4">
+      <p class="text-[#8FC2F2] uppercase tracking-[0.2em] font-semibold text-sm mb-4">
         Businesses · Organizations · Professionals
       </p>
 
@@ -198,7 +234,7 @@
 
       <div class="perk-card">
         <h3 class="text-2xl font-bold text-[#0B3C6D] mb-3">Sponsorship</h3>
-        <p class="text-gray-600 leading-relaxed">
+        <p class="text-[#5B7085] leading-relaxed">
           Support our events and programs with tiered sponsorship
           opportunities and community visibility.
         </p>
@@ -206,7 +242,7 @@
 
       <div class="perk-card">
         <h3 class="text-2xl font-bold text-[#0B3C6D] mb-3">Partnership</h3>
-        <p class="text-gray-600 leading-relaxed">
+        <p class="text-[#5B7085] leading-relaxed">
           Co-develop programming, vendor relationships, or referral
           pipelines with our team.
         </p>
@@ -214,7 +250,7 @@
 
       <div class="perk-card">
         <h3 class="text-2xl font-bold text-[#0B3C6D] mb-3">In-Kind Support</h3>
-        <p class="text-gray-600 leading-relaxed">
+        <p class="text-[#5B7085] leading-relaxed">
           Donate goods, services, venue space, or professional expertise
           to help power our mission.
         </p>
@@ -230,8 +266,6 @@
 
   <section class="py-24 px-6 relative overflow-hidden">
 
-    <div class="floating-puzzle bottom-0 right-0 text-[200px]">✨</div>
-
     <div class="max-w-3xl mx-auto relative z-10">
 
       <div class="form-card">
@@ -240,7 +274,7 @@
           Partnership & Sponsorship Inquiry
         </h2>
 
-        <p class="text-gray-600 mb-10">
+        <p class="text-[#5B7085] mb-10">
           Tell us about your business or organization and how you'd like
           to collaborate. Our team will follow up within a few business days.
         </p>
@@ -399,7 +433,7 @@
         </p>
         <div class="flex flex-col gap-4">
           <input type="email" placeholder="Enter your email" class="px-5 py-4 rounded-full text-black outline-none">
-          <button class="bg-[#8ED1FF] hover:bg-[#76c4f7] text-[#0B3C6D] px-6 py-4 rounded-full font-bold transition">
+          <button class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-4 rounded-full font-bold transition">
             Subscribe
           </button>
         </div>

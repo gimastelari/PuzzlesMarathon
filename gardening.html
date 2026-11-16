@@ -125,8 +125,8 @@
       <a href="index.html">
         <img src="assets/img/logo.png" class="h-16 object-contain">
       </a>
-      <a href="#registration" class="bg-[#8ED1FF] text-[#0B3C6D] px-6 py-3 rounded-full font-bold">
-        Register Now
+      <a href="events-and-programs.html" class="bg-[#8ED1FF] text-[#0B3C6D] px-6 py-3 rounded-full font-bold">
+        Program Concluded
       </a>
     </div>
   </header>
@@ -150,7 +150,7 @@
         <div class="max-w-3xl">
 
           <div class="glass inline-block px-6 py-3 rounded-full text-white mb-8">
-            PUZZLES COMMUNITY PROGRAM
+            PUZZLES COMMUNITY PROGRAM — CONCLUDED
           </div>
 
           <h1 class="text-6xl md:text-8xl font-bold text-white leading-tight">
@@ -164,9 +164,9 @@
           </p>
 
           <div class="flex flex-wrap gap-5 mt-10">
-            <a href="#registration" class="bg-[#8ED1FF] text-[#0B3C6D] px-8 py-4 rounded-full font-bold">
-              Register
-            </a>
+            <span class="bg-white/30 text-white px-8 py-4 rounded-full font-bold cursor-default" aria-disabled="true">
+              Registration Closed
+            </span>
             <a href="#details" class="glass text-white px-8 py-4 rounded-full font-bold">
               Learn More
             </a>
@@ -378,188 +378,18 @@
   <section id="registration" class="py-28 px-6 bg-[#F7FBFF]">
     <div class="max-w-4xl mx-auto">
 
-      <div class="text-center mb-16">
-        <h2 class="text-5xl font-bold text-[#0B3C6D]">Register For The Program</h2>
-        <p class="mt-6 text-lg text-gray-600">Complete the form below to reserve your spot.</p>
+      <div class="section-card p-10 md:p-16 text-center">
+        <h2 class="text-5xl font-bold text-[#0B3C6D]">Registration Is Closed</h2>
+        <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
+          This round of the Gardening Program has concluded — thank you to everyone who
+          planted, tended, and harvested with us. Check Events &amp; Programs for what's next.
+        </p>
+        <a href="events-and-programs.html"
+           class="inline-block mt-10 bg-[#0B3C6D] hover:bg-[#072746] text-white px-8 py-4 rounded-full font-semibold transition">
+          See Upcoming Events
+        </a>
       </div>
 
-      <div id="gardenForm" class="section-card p-10 space-y-6">
-
-        <!-- Registration Type -->
-        <div>
-          <label class="font-semibold block mb-3">Registration Type</label>
-          <select id="registrationType" class="form-input">
-            <option value="participant">Participant</option>
-            <option value="vendor">Food Vendor</option>
-            <option value="sponsor">Sponsor</option>
-          </select>
-        </div>
-
-        <!-- ===== PARTICIPANT FIELDS ===== -->
-
-        <!-- Name (shared by all) -->
-        <div class="grid md:grid-cols-2 gap-6">
-          <div>
-            <label class="font-semibold block mb-3">First Name</label>
-            <input type="text" id="first_name" name="first_name" class="form-input" required>
-          </div>
-          <div>
-            <label class="font-semibold block mb-3">Last Name</label>
-            <input type="text" id="last_name" name="last_name" class="form-input" required>
-          </div>
-        </div>
-
-        <!-- Age — participant only -->
-        <div id="field-age">
-          <label class="font-semibold block mb-3">Age</label>
-          <input type="number" id="age" name="age" min="1" max="120" class="form-input" required>
-        </div>
-
-        <!-- +1 — participant only -->
-        <div id="field-plusone">
-          <label class="font-semibold block mb-3">Are you bringing a +1?</label>
-          <select id="plusOneSelect" class="form-input">
-            <option value="no">No</option>
-            <option value="yes">Yes</option>
-          </select>
-        </div>
-
-        <!-- +1 name — participant only, conditional -->
-        <div id="field-plusone-name" class="hidden-field">
-          <label class="font-semibold block mb-3">Guest's Full Name</label>
-          <div class="grid md:grid-cols-2 gap-6">
-            <input type="text" id="plus_one_first" name="plus_one_first" placeholder="Guest First Name" class="form-input">
-            <input type="text" id="plus_one_last" name="plus_one_last" placeholder="Guest Last Name" class="form-input">
-          </div>
-        </div>
-
-        <!-- Autism spectrum — participant only -->
-        <div id="field-spectrum">
-          <label class="font-semibold block mb-3">Do you identify as being on the autism spectrum?</label>
-          <select id="autism_spectrum" name="autism_spectrum" class="form-input">
-            <option value="">Prefer not to say</option>
-            <option value="yes">Yes</option>
-            <option value="no">No</option>
-          </select>
-          <p class="text-sm text-gray-500 mt-2">This helps us ensure our programming is appropriately supported. Your answer is confidential.</p>
-        </div>
-
-        <!-- Contact (shared) -->
-        <div class="grid md:grid-cols-2 gap-6">
-          <div>
-            <label class="font-semibold block mb-3">Email</label>
-            <input type="email" id="email" name="email" class="form-input" required>
-          </div>
-          <div>
-            <label class="font-semibold block mb-3">Phone Number</label>
-            <input type="tel" id="phone" name="phone" class="form-input" required>
-          </div>
-        </div>
-
-        <!-- Business Name — vendor & sponsor only -->
-        <div id="field-business" class="hidden-field">
-          <label class="font-semibold block mb-3">Business Name</label>
-          <input type="text" id="business_name" name="business_name" class="form-input">
-        </div>
-
-        <!-- Session Selection — participant only -->
-        <div id="field-session">
-          <label class="font-semibold block mb-3">Session Selection</label>
-          <select id="session" name="session" class="form-input">
-            <option>Kids Session — Ages 4–12 (9:30 AM – 11:00 AM)</option>
-            <option>Teens &amp; Adults — Ages 13+ (11:00 AM – 12:30 PM)</option>
-          </select>
-        </div>
-
-        <!-- Pass Type — participant only -->
-        <div id="field-passtype">
-          <label class="font-semibold block mb-3">Pass Type</label>
-          <select id="passType" class="form-input">
-            <option value="full">Full Program Pass — $80</option>
-            <option value="day">Single Day Pass — $30</option>
-          </select>
-        </div>
-
-        <!-- Day Selector — participant single day only -->
-        <div id="field-dayselect" class="hidden-field">
-          <label class="font-semibold block mb-3">Select Event Day</label>
-          <select id="event_day" name="event_day" class="form-input">
-            <option>August 23rd</option>
-            <option>August 30th</option>
-            <option>September 6th</option>
-            <option>September 14th</option>
-          </select>
-        </div>
-
-        <!-- Vendor Date Selection — vendor only -->
-        <div id="field-vendordate" class="hidden-field">
-          <label class="font-semibold block mb-3">Which date would you like to be a food vendor?</label>
-          <select id="vendor_date" name="vendor_date" class="form-input">
-            <option>August 23rd</option>
-            <option>August 30th</option>
-            <option>September 6th</option>
-            <option>September 14th</option>
-          </select>
-          <p class="text-sm text-gray-500 mt-2">Vendors are present for the full event day (both sessions). Standard fee: <strong>$55/day</strong>.</p>
-        </div>
-
-        <!-- Sponsor Type — sponsor only -->
-        <div id="field-sponsortype" class="hidden-field">
-          <label class="font-semibold block mb-3">Sponsorship Level</label>
-          <select id="sponsorTypeSelect" class="form-input">
-            <option value="">Select sponsorship level…</option>
-            <option value="weekly">Weekly Sponsor — $100</option>
-            <option value="main">Main Sponsor — $250</option>
-          </select>
-        </div>
-
-        <!-- Sponsor Week Selector — sponsor weekly only -->
-        <div id="field-sponsorweek" class="hidden-field">
-          <label class="font-semibold block mb-3">Which date would you like to sponsor?</label>
-          <select id="sponsor_date" name="sponsor_date" class="form-input">
-            <option>August 23rd</option>
-            <option>August 30th</option>
-            <option>September 6th</option>
-            <option>September 14th</option>
-          </select>
-        </div>
-
-        <!-- Hope to get out — participant only -->
-        <div id="field-hope">
-          <label class="font-semibold block mb-3">What do you hope to get out of this experience?</label>
-          <textarea id="hope_outcome" name="hope_outcome" rows="4" class="form-input" placeholder="Share your goals, hopes, or what excites you about this program…"></textarea>
-        </div>
-
-        <!-- Notes (shared) -->
-        <div>
-          <label class="font-semibold block mb-3">Special Accommodations / Notes</label>
-          <textarea id="accommodations" name="accommodations" rows="5" class="form-input"></textarea>
-        </div>
-
-        <!-- Terms — vendor & sponsor only -->
-        <div id="field-terms" class="hidden-field">
-          <label class="flex items-start gap-3 cursor-pointer">
-            <input type="checkbox" id="termsCheck" class="mt-1 w-5 h-5 rounded" required>
-            <span class="text-gray-700 text-sm leading-relaxed">
-              I accept the <a href="#" class="text-[#0B3C6D] underline font-semibold">Terms and Conditions</a> for participating in the Puzzles Gardening Program.
-            </span>
-          </label>
-        </div>
-
-        <!-- Pricing Summary -->
-        <div id="price-summary" class="bg-[#F0F8FF] rounded-2xl p-6">
-          <p class="font-semibold text-[#0B3C6D]">Summary</p>
-          <p id="price-text" class="mt-2 text-gray-700 text-lg"></p>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="pt-4">
-          <button type="button" id="submitBtn" class="register-btn w-full">
-            Continue To Checkout
-          </button>
-        </div>
-
-      </div>
     </div>
   </section>
 
@@ -577,173 +407,6 @@
     </div>
   </footer>
 
-  <!-- ========================================= -->
-  <!-- SCRIPT -->
-  <!-- ========================================= -->
-
-  <script>
-
-    // ─── Show/hide helpers ────────────────────────────────────
-    const regType           = document.getElementById('registrationType');
-    const passType          = document.getElementById('passType');
-    const plusOneSelect     = document.getElementById('plusOneSelect');
-    const sponsorTypeSelect = document.getElementById('sponsorTypeSelect');
-
-    const fAge         = document.getElementById('field-age');
-    const fPlusone     = document.getElementById('field-plusone');
-    const fPlusoneName = document.getElementById('field-plusone-name');
-    const fSpectrum    = document.getElementById('field-spectrum');
-    const fBusiness    = document.getElementById('field-business');
-    const fSession     = document.getElementById('field-session');
-    const fPasstype    = document.getElementById('field-passtype');
-    const fDayselect   = document.getElementById('field-dayselect');
-    const fVendordate  = document.getElementById('field-vendordate');
-    const fSponsortype = document.getElementById('field-sponsortype');
-    const fSponsorweek = document.getElementById('field-sponsorweek');
-    const fHope        = document.getElementById('field-hope');
-    const fTerms       = document.getElementById('field-terms');
-    const priceText    = document.getElementById('price-text');
-
-    function show(el){ el.classList.remove('hidden-field'); }
-    function hide(el){ el.classList.add('hidden-field'); }
-
-    function updateForm(){
-      const type = regType.value;
-      hide(fAge); hide(fPlusone); hide(fPlusoneName); hide(fSpectrum);
-      hide(fBusiness); hide(fSession); hide(fPasstype); hide(fDayselect);
-      hide(fVendordate); hide(fSponsortype); hide(fSponsorweek);
-      hide(fHope); hide(fTerms);
-
-      if(type === 'participant'){
-        show(fAge); show(fPlusone);
-        if(plusOneSelect.value === 'yes') show(fPlusoneName);
-        show(fSpectrum); show(fSession); show(fPasstype);
-        if(passType.value === 'day') show(fDayselect);
-        show(fHope);
-        priceText.textContent = passType.value === 'full' ? 'Full Program Pass — $80' : 'Single Day Pass — $30';
-      } else if(type === 'vendor'){
-        show(fBusiness); show(fVendordate); show(fTerms);
-        priceText.textContent = 'Food Vendor (Standard Fee) — $55/day';
-      } else if(type === 'sponsor'){
-        show(fBusiness); show(fSponsortype);
-        if(sponsorTypeSelect.value === 'weekly') show(fSponsorweek);
-        show(fTerms);
-        const sp = sponsorTypeSelect.value;
-        priceText.textContent = sp === 'weekly' ? 'Weekly Sponsor — $100' : sp === 'main' ? 'Main Sponsor — $250' : 'Please select a sponsorship level above.';
-      }
-    }
-
-    regType.addEventListener('change', updateForm);
-    passType.addEventListener('change', () => {
-      if(passType.value === 'day') show(fDayselect); else hide(fDayselect);
-      priceText.textContent = passType.value === 'full' ? 'Full Program Pass — $80' : 'Single Day Pass — $30';
-    });
-    plusOneSelect.addEventListener('change', () => {
-      if(plusOneSelect.value === 'yes') show(fPlusoneName); else hide(fPlusoneName);
-    });
-    sponsorTypeSelect.addEventListener('change', () => {
-      if(sponsorTypeSelect.value === 'weekly'){
-        show(fSponsorweek);
-        priceText.textContent = 'Weekly Sponsor — $100';
-      } else {
-        hide(fSponsorweek);
-        priceText.textContent = sponsorTypeSelect.value === 'main' ? 'Main Sponsor — $250' : 'Please select a sponsorship level above.';
-      }
-    });
-
-    updateForm();
-
-    // ─── Checkout ─────────────────────────────────────────────
-    const BACKEND = "https://puzzles-marathon-backend.onrender.com";
-
-    const FORMSPREE = {
-      participant: "https://formspree.io/f/mdajjwrg",
-      vendor:      "https://formspree.io/f/xbdbbzvl",   // ← paste Gardening Vendors URL
-      sponsor:     "https://formspree.io/f/xjgzzaqy",  // ← paste Gardening Sponsors URL
-    };
-
-    document.getElementById("submitBtn").addEventListener("click", async () => {
-      const type = document.getElementById("registrationType").value;
-      let checkoutType, payload, formspreeUrl;
-
-      if (type === "participant") {
-        const passVal = document.getElementById("passType").value;
-        checkoutType = passVal === "full" ? "participant_full" : "participant_day";
-        formspreeUrl = FORMSPREE.participant;
-        payload = {
-          reg_type:        "Participant",
-          first_name:      document.getElementById("first_name").value,
-          last_name:       document.getElementById("last_name").value,
-          age:             document.getElementById("age").value,
-          email:           document.getElementById("email").value,
-          phone:           document.getElementById("phone").value,
-          autism_spectrum: document.getElementById("autism_spectrum").value,
-          plus_one:        document.getElementById("plusOneSelect").value,
-          plus_one_first:  document.getElementById("plus_one_first")?.value || "",
-          plus_one_last:   document.getElementById("plus_one_last")?.value || "",
-          session:         document.getElementById("session").value,
-          pass_type:       passVal === "full" ? "Full Program Pass - $80" : "Single Day Pass - $30",
-          event_day:       passVal === "day" ? document.getElementById("event_day").value : "All dates",
-          hope_outcome:    document.getElementById("hope_outcome").value,
-          accommodations:  document.getElementById("accommodations").value,
-          formspreeUrl,
-        };
-
-      } else if (type === "vendor") {
-        if (!document.getElementById("termsCheck").checked) { alert("Please accept the Terms and Conditions."); return; }
-        checkoutType = "vendor";
-        formspreeUrl = FORMSPREE.vendor;
-        payload = {
-          reg_type:       "Food Vendor",
-          first_name:     document.getElementById("first_name").value,
-          last_name:      document.getElementById("last_name").value,
-          email:          document.getElementById("email").value,
-          phone:          document.getElementById("phone").value,
-          business_name:  document.getElementById("business_name").value,
-          vendor_date:    document.getElementById("vendor_date").value,
-          accommodations: document.getElementById("accommodations").value,
-          formspreeUrl,
-        };
-
-      } else if (type === "sponsor") {
-        if (!document.getElementById("termsCheck").checked) { alert("Please accept the Terms and Conditions."); return; }
-        const level = document.getElementById("sponsorTypeSelect").value;
-        if (!level) { alert("Please select a sponsorship level."); return; }
-        checkoutType = level === "weekly" ? "sponsor_weekly" : "sponsor_main";
-        formspreeUrl = FORMSPREE.sponsor;
-        payload = {
-          reg_type:       "Sponsor",
-          first_name:     document.getElementById("first_name").value,
-          last_name:      document.getElementById("last_name").value,
-          email:          document.getElementById("email").value,
-          phone:          document.getElementById("phone").value,
-          business_name:  document.getElementById("business_name").value,
-          sponsor_level:  level === "weekly" ? "Weekly Sponsor - $100" : "Main Sponsor - $250",
-          sponsor_date:   level === "weekly" ? document.getElementById("sponsor_date").value : "Full program",
-          accommodations: document.getElementById("accommodations").value,
-          formspreeUrl,
-        };
-      }
-
-      const saveRes = await fetch(`${BACKEND}/save-registration`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: checkoutType, data: payload })
-      });
-      if (!saveRes.ok) { alert("Registration failed. Please try again."); return; }
-      const { registrationId } = await saveRes.json();
-
-      const sessionRes = await fetch(`${BACKEND}/create-gardening-session`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: checkoutType, registrationId })
-      });
-      const { url } = await sessionRes.json();
-      if (url) window.location.href = url;
-      else alert("Payment error. Please try again.");
-    });
-
-  </script>
 
 </body>
 </html>

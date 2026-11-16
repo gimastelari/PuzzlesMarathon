@@ -17,14 +17,34 @@
 
   <style>
 
+    :root{
+      --navy:      #0B3C6D;
+      --navy-dark: #072746;
+      --blue:      #2F6FCB;
+      --blue-dark: #2558A6;
+      --sky:       #EAF4FF;
+      --red:       #D93A31;
+      --yellow:    #F2B705;
+      --green:     #2FA84F;
+      --cream:     #FFFDF8;
+      --ink:       #16324F;
+      --ink-soft:  #5B7085;
+      --r-sm: 14px;
+      --r-md: 20px;
+      --r-lg: 28px;
+      --shadow-sm: 0 2px 10px rgba(11,60,109,.06);
+      --shadow-md: 0 10px 28px rgba(11,60,109,.10);
+      --shadow-lg: 0 20px 48px rgba(11,60,109,.14);
+    }
+
     *{
       font-family:'Poppins',sans-serif;
     }
 
     body{
-      background:#fffdf8;
+      background:var(--cream);
       overflow-x:hidden;
-      color:#16324F;
+      color:var(--ink);
     }
 
     h1,h2,h3,h4{
@@ -53,56 +73,59 @@
     }
 
     /* ========================================= */
-    /* HERO VIDEO */
+    /* HERO */
     /* ========================================= */
 
-    .hero-video{
+    .hero-main{
       position:relative;
       width:100%;
-      height:88vh;
+      min-height:88vh;
       overflow:hidden;
-      background:black;
+      display:flex;
+      align-items:flex-start;
     }
 
-    .hero-video video{
+    .hero-main-bg{
+      position:absolute;
+      inset:0;
       width:100%;
       height:100%;
       object-fit:cover;
+      object-position:center 25%;
     }
 
-    .hero-overlay{
+    .hero-main-overlay{
       position:absolute;
       inset:0;
       background:linear-gradient(
-        to top,
-        rgba(0,0,0,0.65),
-        rgba(0,0,0,0.15)
+        to bottom,
+        rgba(7,39,70,0.88) 0%,
+        rgba(11,60,109,0.6) 32%,
+        rgba(11,60,109,0.18) 60%,
+        rgba(11,60,109,0.05) 100%
       );
     }
 
-    .play-button{
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
+    .hero-main-content{
+      position:relative;
+      z-index:10;
+      width:100%;
+      padding-top:min(14vh,120px);
     }
 
-    .play-circle{
-      width:100px;
-      height:100px;
-      border-radius:9999px;
-      background:rgba(255,255,255,0.22);
-      backdrop-filter:blur(10px);
-      display:flex;
+    .hero-eyebrow{
+      display:inline-flex;
       align-items:center;
-      justify-content:center;
-      transition:0.3s ease;
-      cursor:pointer;
-    }
-
-    .play-circle:hover{
-      transform:scale(1.08);
+      gap:8px;
+      background:rgba(255,255,255,0.14);
+      border:1px solid rgba(255,255,255,0.3);
+      color:white;
+      padding:8px 18px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:0.8rem;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
     }
 
     /* ========================================= */
@@ -112,9 +135,8 @@
     .photo-frame{
       background:white;
       padding:16px;
-      border-radius:30px;
-      box-shadow:
-      0 20px 40px rgba(0,0,0,0.08);
+      border-radius:var(--r-lg);
+      box-shadow:var(--shadow-lg);
       transform:rotate(-2deg);
       position:relative;
     }
@@ -126,7 +148,7 @@
       left:40px;
       width:80px;
       height:30px;
-      background:#8ED1FF;
+      background:var(--yellow);
       border-radius:8px;
       transform:rotate(-8deg);
     }
@@ -203,7 +225,7 @@
     /* ========================================= */
 
     .footer-link:hover{
-      color:#8ED1FF;
+      color:var(--blue);
     }
 
   </style>
@@ -233,37 +255,48 @@
   </header>
 
   <!-- ========================================= -->
-  <!-- HERO VIDEO -->
+  <!-- HERO -->
   <!-- ========================================= -->
 
-  <section class="hero-video">
+  <section class="hero-main">
 
-    <!-- Replace with your video -->
-    <video id="heroVideo"
-           poster="hero-thumbnail.jpg">
+    <img class="hero-main-bg"
+         src="assets/img/One_Piece_Closer.jpeg"
+         alt="Runners, firefighters, and families at the start line of the Puzzles 5K Festival">
 
-      <source src="assets/videos/puzzles_5k_website_video.mp4" type="video/mp4">
+    <div class="hero-main-overlay"></div>
 
-    </video>
+    <div class="hero-main-content">
 
-    <div class="hero-overlay"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl">
 
-    <!-- Play Button -->
-    <div class="play-button">
+          <span class="hero-eyebrow">🧩 Puzzles Community</span>
 
-      <div class="play-circle" onclick="toggleVideo()">
+          <h1 class="mt-6 text-5xl md:text-7xl font-bold leading-tight text-white">
+            Every Piece Belongs.
+          </h1>
 
-        <svg id="playIcon"
-             xmlns="http://www.w3.org/2000/svg"
-             width="42"
-             height="42"
-             fill="white"
-             viewBox="0 0 16 16">
+          <p class="mt-6 text-xl text-white/85 leading-relaxed">
+            Building community, connection, and opportunity for autistic and
+            neurodivergent individuals — one event at a time.
+          </p>
 
-          <path d="M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/>
+          <div class="flex flex-wrap gap-5 mt-10">
 
-        </svg>
+            <a href="donate.html"
+               class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-8 py-4 rounded-full font-semibold transition">
+              Donate
+            </a>
 
+            <a href="events-and-programs.html"
+               class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold transition hover:bg-white hover:text-[#0B3C6D]">
+              Events &amp; Programs
+            </a>
+
+          </div>
+
+        </div>
       </div>
 
     </div>
@@ -298,7 +331,7 @@
           One Piece Closer
         </h1>
 
-        <p class="mt-8 text-xl text-gray-700 leading-relaxed">
+        <p class="mt-8 text-xl text-[#5B7085] leading-relaxed">
 
           We take tiny steps every day to build a more inclusive society
           for neurodivergent and autistic individuals through community,
@@ -316,7 +349,7 @@
           </a>
 
           <a href="events-and-programs.html"
-             class="bg-[#8ED1FF] hover:bg-[#76c4f7] text-[#0B3C6D] px-8 py-4 rounded-full font-semibold transition">
+             class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-8 py-4 rounded-full font-semibold transition">
 
             Events & Programs
 
@@ -359,13 +392,13 @@
           <div class="mt-6 text-center">
 
             <a href="donate.html"
-               class="inline-block bg-[#0B3C6D] text-white px-8 py-4 rounded-full font-semibold">
+               class="inline-block bg-[#2F6FCB] text-white px-8 py-4 rounded-full font-semibold transition hover:bg-[#2558A6]">
 
               Donate
 
             </a>
 
-            <p class="mt-4 text-gray-600 leading-relaxed">
+            <p class="mt-4 text-[#5B7085] leading-relaxed">
               Help fund inclusive events, programs, and resources.
             </p>
 
@@ -382,13 +415,13 @@
           <div class="mt-6 text-center">
 
             <a href="volunteer.html"
-               class="inline-block bg-[#0B3C6D] text-white px-8 py-4 rounded-full font-semibold">
+               class="inline-block bg-[#2FA84F] text-white px-8 py-4 rounded-full font-semibold transition hover:bg-[#268a41]">
 
               Volunteer
 
             </a>
 
-            <p class="mt-4 text-gray-600 leading-relaxed">
+            <p class="mt-4 text-[#5B7085] leading-relaxed">
               Join our team and help create meaningful experiences.
             </p>
 
@@ -405,13 +438,13 @@
           <div class="mt-6 text-center">
 
             <a href="get-involved.html"
-               class="inline-block bg-[#0B3C6D] text-white px-8 py-4 rounded-full font-semibold">
+               class="inline-block bg-[#F2B705] text-[#0B3C6D] px-8 py-4 rounded-full font-semibold transition hover:bg-[#d9a400]">
 
               Get involved
 
             </a>
 
-            <p class="mt-4 text-gray-600 leading-relaxed">
+            <p class="mt-4 text-[#5B7085] leading-relaxed">
               Collaborate with us to expand our community impact.
             </p>
 
@@ -428,13 +461,13 @@
           <div class="mt-6 text-center">
 
             <a href="join-the-community.html"
-               class="inline-block bg-[#0B3C6D] text-white px-8 py-4 rounded-full font-semibold">
+               class="inline-block bg-[#D93A31] text-white px-8 py-4 rounded-full font-semibold transition hover:bg-[#b82f27]">
 
               Join the Community
 
             </a>
 
-            <p class="mt-4 text-gray-600 leading-relaxed">
+            <p class="mt-4 text-[#5B7085] leading-relaxed">
               Stay involved and grow alongside our mission.
             </p>
 
@@ -468,7 +501,7 @@
           Community Updates
         </h2>
   
-        <p class="mt-6 text-gray-600 text-lg">
+        <p class="mt-6 text-[#5B7085] text-lg">
           Stay connected with what we’ve accomplished and what’s coming next.
         </p>
   
@@ -486,10 +519,10 @@
           <!-- Banner -->
           <div class="mb-10">
   
-            <div class="bg-[#D8C2A0] text-[#5B3B12]
+            <div class="bg-[#2FA84F] text-white
                         rounded-full py-4 px-10
                         inline-block shadow-md">
-  
+
               <h3 class="text-3xl font-bold uppercase tracking-wide">
                 What’s New
               </h3>
@@ -497,26 +530,57 @@
             </div>
   
           </div>
-  
+
           <!-- NEWS ITEM -->
-          <div class="flex gap-6 pb-8 border-b border-gray-300">
-  
+          <div class="flex gap-6 pb-8 border-b border-[#E5DFD2]">
+
+            <img src="assets/img/rec_dep_logo.png"
+                 class="w-40 h-32 rounded-2xl object-cover shadow-md bg-[#F7FBFF] p-2">
+
+            <div>
+
+              <h4 class="text-3xl font-bold text-[#16324F] leading-tight">
+                Halloween Community Event
+              </h4>
+
+              <p class="mt-3 text-[#5B7085] leading-relaxed">
+                About 500 families joined us on Oct 24 for costumes, games,
+                and community spirit, in partnership with the Danbury
+                Recreation Department and the Danbury PAL.
+              </p>
+
+              <a href="events-and-programs.html"
+                 class="inline-block mt-4 text-[#D93A31]
+                        font-bold uppercase tracking-wide
+                        hover:underline">
+
+                Read More ›
+
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- NEWS ITEM -->
+          <div class="flex gap-6 py-8 border-b border-[#E5DFD2]">
+
             <img src="assets/img/One_Piece_Closer.jpeg"
                  class="w-40 h-32 rounded-2xl object-cover shadow-md">
-  
+
             <div>
-  
+
               <h4 class="text-3xl font-bold text-[#16324F] leading-tight">
                 Puzzles 5K Festival
               </h4>
   
-              <p class="mt-3 text-gray-600 leading-relaxed">
+              <p class="mt-3 text-[#5B7085] leading-relaxed">
                 Nearly 800 runners joined our first-ever
                 community festival supporting autism awareness.
               </p>
   
               <a href="#"
-                 class="inline-block mt-4 text-[#D84B4B]
+                 class="inline-block mt-4 text-[#D93A31]
                         font-bold uppercase tracking-wide
                         hover:underline">
   
@@ -529,7 +593,7 @@
           </div>
   
           <!-- NEWS ITEM -->
-          <div class="flex gap-6 py-8 border-b border-gray-300">
+          <div class="flex gap-6 py-8 border-b border-[#E5DFD2]">
   
             <img src="assets/img/abh_donation.jpg"
                  class="w-40 h-32 rounded-2xl object-cover shadow-md">
@@ -540,13 +604,13 @@
                 $1,000 Donation to Autism Behavioral Health
               </h4>
   
-              <p class="mt-3 text-gray-600 leading-relaxed">
+              <p class="mt-3 text-[#5B7085] leading-relaxed">
                 Funds will help provide mats, wipes,
                 and additional support resources for families.
               </p>
   
               <a href="#"
-                 class="inline-block mt-4 text-[#D84B4B]
+                 class="inline-block mt-4 text-[#D93A31]
                         font-bold uppercase tracking-wide
                         hover:underline">
   
@@ -559,35 +623,96 @@
           </div>
   
           <!-- NEWS ITEM -->
-          <div class="flex gap-6 pt-8">
-  
+          <div class="flex gap-6 py-8 border-b border-[#E5DFD2]">
+
             <img src="assets/img/donate.jpg"
                  class="w-40 h-32 rounded-2xl object-cover shadow-md">
-  
+
             <div>
-  
+
               <h4 class="text-3xl font-bold text-[#16324F] leading-tight">
                 CVS Pharmacy Contribution
               </h4>
-  
-              <p class="mt-3 text-gray-600 leading-relaxed">
+
+              <p class="mt-3 text-[#5B7085] leading-relaxed">
                 CVS Pharmacy contributed $2,500
                 to help expand future Puzzles programming.
               </p>
-  
+
               <a href="#"
-                 class="inline-block mt-4 text-[#D84B4B]
+                 class="inline-block mt-4 text-[#D93A31]
                         font-bold uppercase tracking-wide
                         hover:underline">
-  
+
                 Read More ›
-  
+
               </a>
-  
+
             </div>
-  
+
           </div>
-  
+
+          <!-- NEWS ITEM -->
+          <div class="flex gap-6 py-8 border-b border-[#E5DFD2]">
+
+            <img src="assets/img/volunteer.jpg"
+                 class="w-40 h-32 rounded-2xl object-cover shadow-md">
+
+            <div>
+
+              <h4 class="text-3xl font-bold text-[#16324F] leading-tight">
+                Gardening Program Launch
+              </h4>
+
+              <p class="mt-3 text-[#5B7085] leading-relaxed">
+                Our new gardening initiative is underway, providing
+                hands-on learning, wellness, and community
+                opportunities for autistic and neurodivergent individuals.
+              </p>
+
+              <a href="gardening.html"
+                 class="inline-block mt-4 text-[#D93A31]
+                        font-bold uppercase tracking-wide
+                        hover:underline">
+
+                Learn More ›
+
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- NEWS ITEM -->
+          <div class="flex gap-6 pt-8">
+
+            <img src="assets/img/partner.jpg"
+                 class="w-40 h-32 rounded-2xl object-cover shadow-md">
+
+            <div>
+
+              <h4 class="text-3xl font-bold text-[#16324F] leading-tight">
+                Community Farmers Market
+              </h4>
+
+              <p class="mt-3 text-[#5B7085] leading-relaxed">
+                Featuring crops grown during the gardening program,
+                with proceeds helping fund future community initiatives.
+              </p>
+
+              <a href="#"
+                 class="inline-block mt-4 text-[#D93A31]
+                        font-bold uppercase tracking-wide
+                        hover:underline">
+
+                Learn More ›
+
+              </a>
+
+            </div>
+
+          </div>
+
         </div>
   
         <!-- ================================= -->
@@ -599,10 +724,10 @@
           <!-- Banner -->
           <div class="mb-10">
   
-            <div class="bg-[#D8C2A0] text-[#5B3B12]
+            <div class="bg-[#2F6FCB] text-white
                         rounded-full py-4 px-10
                         inline-block shadow-md">
-  
+
               <h3 class="text-3xl font-bold uppercase tracking-wide">
                 Upcoming Events
               </h3>
@@ -612,7 +737,7 @@
           </div>
   
 <!-- EVENT ITEM -->
-<div class="pb-8 mb-8 border-b border-gray-300">
+<div class="pb-8 mb-8 border-b border-[#E5DFD2]">
 
     <p class="text-[#0B3C6D]
               uppercase tracking-[0.2em]
@@ -629,98 +754,61 @@
 
     </h4>
 
-    <p class="mt-5 text-gray-600 leading-relaxed">
+    <p class="mt-5 text-[#5B7085] leading-relaxed">
 
       Families make and decorate their own wreaths with the head
       gardener from Steck's Nursery, with LEAD Danbury.
-      Early bird $15 through Oct 18.
+      This class is officially sold out — thank you for the response!
 
     </p>
 
     <a href="wreath-making.html"
-       class="inline-block mt-6 text-[#D84B4B]
+       class="inline-block mt-6 text-[#8A9BAA]
               font-bold uppercase tracking-wide
               hover:underline">
 
-      Register ›
+      Sold Out ›
 
     </a>
 
 </div>
 
 <!-- EVENT ITEM -->
-<div class="pb-8 border-b border-gray-300">
+<div class="pt-8">
 
     <p class="text-[#0B3C6D]
               uppercase tracking-[0.2em]
               font-semibold text-sm">
-  
-      SUMMER 2026
-  
+
+      2027
+
     </p>
-  
+
     <h4 class="text-4xl font-bold
                text-[#16324F] mt-4">
-  
-      Gardening Program Launch
-  
+
+      Puzzles 5K Festival 2027
+
     </h4>
-  
-    <p class="mt-5 text-gray-600 leading-relaxed">
-  
-      Our new gardening initiative will provide
-      hands-on learning, wellness, and community
-      opportunities for autistic and neurodivergent individuals.
-  
+
+    <p class="mt-5 text-[#5B7085] leading-relaxed">
+
+      Planning is underway for our next community 5K festival.
+      Details on date, location, and registration are on the way.
+
     </p>
-  
-    <a href="gardening.html"
-       class="inline-block mt-6 text-[#D84B4B]
+
+    <a href="puzzles-5k-2027.html"
+       class="inline-block mt-6 text-[#D93A31]
               font-bold uppercase tracking-wide
               hover:underline">
-  
-      Learn More ›
-  
+
+      Coming Soon ›
+
     </a>
-  
+
   </div>
-  
-  <!-- EVENT ITEM -->
-  <div class="pt-8">
-  
-    <p class="text-[#0B3C6D]
-              uppercase tracking-[0.2em]
-              font-semibold text-sm">
-  
-      FALL 2026
-  
-    </p>
-  
-    <h4 class="text-4xl font-bold
-               text-[#16324F] mt-4">
-  
-      Community Farmers Market
-  
-    </h4>
-  
-    <p class="mt-5 text-gray-600 leading-relaxed">
-  
-      Featuring crops grown during the gardening program,
-      with proceeds helping fund future community initiatives.
-  
-    </p>
-  
-    <a href="#"
-       class="inline-block mt-6 text-[#D84B4B]
-              font-bold uppercase tracking-wide
-              hover:underline">
-  
-      Learn More ›
-  
-    </a>
-  
-  </div>
-  
+
         </div>
   
       </div>
@@ -743,7 +831,7 @@
           Special Thanks
         </h2>
 
-        <p class="mt-6 text-gray-600 text-lg">
+        <p class="mt-6 text-[#5B7085] text-lg">
           To the people and organizations helping make this mission possible.
         </p>
 
@@ -903,7 +991,7 @@
                  placeholder="Enter your email"
                  class="px-5 py-4 rounded-full text-black outline-none">
 
-          <button class="bg-[#8ED1FF] hover:bg-[#76c4f7] text-[#0B3C6D] px-6 py-4 rounded-full font-bold transition">
+          <button class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-4 rounded-full font-bold transition">
 
             Subscribe
 
@@ -916,37 +1004,6 @@
     </div>
 
   </footer>
-
-  <!-- ========================================= -->
-  <!-- VIDEO SCRIPT -->
-  <!-- ========================================= -->
-
-  <script>
-
-    const video = document.getElementById('heroVideo');
-    const playIcon = document.getElementById('playIcon');
-
-    function toggleVideo(){
-
-      if(video.paused){
-
-        video.play();
-
-        playIcon.innerHTML = `
-          <path d="M5.5 3.5h2v9h-2zm3 0h2v9h-2z"/>
-        `;
-
-      } else {
-
-        video.pause();
-
-        playIcon.innerHTML = `
-          <path d="M6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/>
-        `;
-      }
-    }
-
-  </script>
 
 </body>
 </html>
