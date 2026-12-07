@@ -30,7 +30,7 @@
     .mosaic .big{ grid-column:span 2; grid-row:span 2; }
     .mosaic .wide{ grid-column:span 2; }
     @media (min-width:768px){
-      .mosaic{ grid-template-columns:repeat(4,1fr); grid-auto-rows:210px; }
+      .mosaic{ grid-template-columns:repeat(4,1fr); grid-auto-rows:230px; }
     }
     .photo-tag{ position:absolute; left:14px; bottom:14px; background:rgba(255,255,255,.92); color:#1E6FC8;
                 font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
@@ -198,8 +198,8 @@
     </div>
 
     <figure class="relative z-10 max-w-5xl mx-auto mt-14 rounded-[32px] overflow-hidden shadow-2xl">
-      <img src="assets/img/5k-2026/race-start.jpg" alt="Runners surging off the start line at the 2026 Puzzles 5K"
-           class="w-full h-[260px] md:h-[440px] object-cover">
+      <img src="assets/img/5k-2026/start-banner.jpg" alt="Danbury firefighters holding the Puzzles 5K banner at the 2026 start line, with runners lined up behind them"
+           class="w-full h-[260px] md:h-[440px] object-cover" style="object-position:50% 60%">
       <figcaption class="photo-tag">And they're off · Puzzles 5K 2026</figcaption>
     </figure>
   </section>
@@ -243,19 +243,19 @@
 
       <div class="mosaic mt-12">
         <figure class="big">
-          <img src="assets/img/5k-2026/arms-up.jpg" alt="A runner in a Puzzles 5K 2026 shirt throwing both arms up in celebration" loading="lazy">
+          <img src="assets/img/5k-2026/arms-up.jpg" alt="A runner in a Puzzles 5K 2026 shirt throwing both arms up in celebration" loading="lazy" style="object-position:50% 33%">
           <figcaption class="photo-tag">Pure joy</figcaption>
         </figure>
-        <figure><img src="assets/img/5k-2026/celebrating-runner.jpg" alt="A smiling runner cheering mid-race with his phone in hand" loading="lazy"></figure>
-        <figure><img src="assets/img/5k-2026/holding-hands.jpg" alt="A young runner holding hands with an adult as they run together" loading="lazy"></figure>
-        <figure><img src="assets/img/5k-2026/dog-runner.jpg" alt="A happy dog wearing a puzzle-piece bandana trotting along the course" loading="lazy"></figure>
-        <figure><img src="assets/img/5k-2026/peace-sign.jpg" alt="A runner flashing a peace sign while racing" loading="lazy"></figure>
-        <figure class="wide">
-          <img src="assets/img/5k-2026/strong-minds-sign.jpg" alt="A supporter holding a hand-painted Strong Minds sign" loading="lazy">
+        <figure><img src="assets/img/5k-2026/celebrating-runner.jpg" alt="A smiling runner cheering mid-race with his phone in hand" loading="lazy" style="object-position:50% 33%"></figure>
+        <figure><img src="assets/img/5k-2026/holding-hands.jpg" alt="A young runner holding hands with an adult as they run together" loading="lazy" style="object-position:50% 18%"></figure>
+        <figure><img src="assets/img/5k-2026/dog-runner.jpg" alt="A happy dog wearing a puzzle-piece bandana trotting along the course" loading="lazy" style="object-position:50% 45%"></figure>
+        <figure><img src="assets/img/5k-2026/peace-sign.jpg" alt="A runner flashing a peace sign while racing" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="big">
+          <img src="assets/img/5k-2026/strong-minds-sign.jpg" alt="A supporter holding a hand-painted Strong Minds sign" loading="lazy" style="object-position:50% 25%">
           <figcaption class="photo-tag">Strong minds, strong community</figcaption>
         </figure>
-        <figure class="wide">
-          <img src="assets/img/5k-2026/cheer-squad.jpg" alt="Kids in matching shirts cheering runners on with pom-poms" loading="lazy">
+        <figure class="big">
+          <img src="assets/img/5k-2026/cheer-squad.jpg" alt="Kids in matching shirts cheering runners on with pom-poms" loading="lazy" style="object-position:50% 27%">
           <figcaption class="photo-tag">The best cheer squad in Danbury</figcaption>
         </figure>
       </div>
@@ -274,7 +274,7 @@
 
         <div class="bg-white rounded-[28px] shadow-xl p-8 md:p-10 flex flex-col border-t-8 border-[#1E6FC8]">
           <img src="assets/img/5k-2026/finish-clock.jpg" alt="A young runner approaching the finish-line clock at the 2026 race" loading="lazy"
-               class="w-full h-48 object-cover rounded-2xl mb-6">
+               class="w-full h-56 object-cover rounded-2xl mb-6" style="object-position:50% 20%">
           <div class="text-4xl">🏃</div>
           <h3 class="mt-4 text-2xl font-bold text-[#1E6FC8]">Individual</h3>
           <p class="mt-1 text-sm font-semibold text-[#D84B4B]">$20 early bird through Jan 31, then $25</p>
@@ -293,7 +293,7 @@
 
         <div class="bg-white rounded-[28px] shadow-xl p-8 md:p-10 flex flex-col border-t-8 border-[#D84B4B]">
           <img src="assets/img/5k-2026/family-team.jpg" alt="A family running together in matching Puzzles 5K 2026 shirts" loading="lazy"
-               class="w-full h-48 object-cover rounded-2xl mb-6">
+               class="w-full h-56 object-cover rounded-2xl mb-6" style="object-position:50% 17%">
           <div class="text-4xl">👨‍👩‍👧‍👦</div>
           <h3 class="mt-4 text-2xl font-bold text-[#D84B4B]">Running Group</h3>
           <p class="mt-1 text-sm font-semibold text-[#1E6FC8]">$20 per runner</p>
@@ -329,7 +329,7 @@
     <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
     <figure class="relative order-last lg:order-first rounded-[28px] overflow-hidden shadow-xl">
       <img src="assets/img/5k-2026/start-line-crowd.jpg" alt="Hundreds of runners lined up at the 2026 start line beside a Danbury fire truck" loading="lazy"
-           class="w-full h-72 lg:h-[520px] object-cover">
+           class="w-full h-72 lg:h-[520px] object-cover" style="object-position:50% 45%">
       <figcaption class="photo-tag">Race morning · 2026</figcaption>
     </figure>
     <div>
@@ -417,11 +417,11 @@
 
       <div class="grid sm:grid-cols-3 gap-5 mt-10">
         <img src="assets/img/5k-2026/piggyback.jpg" alt="A child riding on a parent's shoulders at the 2026 festival" loading="lazy"
-             class="w-full h-64 object-cover rounded-[24px] shadow-lg">
+             class="w-full h-64 object-cover rounded-[24px] shadow-lg" style="object-position:50% 25%">
         <img src="assets/img/5k-2026/pom-poms.jpg" alt="A smiling kid surrounded by gold and maroon pom-poms" loading="lazy"
-             class="w-full h-64 object-cover rounded-[24px] shadow-lg">
+             class="w-full h-64 object-cover rounded-[24px] shadow-lg" style="object-position:50% 15%">
         <img src="assets/img/5k-2026/first-responders.jpg" alt="Community members and first responders posing in front of a fire truck at the 2026 race" loading="lazy"
-             class="w-full h-64 object-cover rounded-[24px] shadow-lg">
+             class="w-full h-64 object-cover rounded-[24px] shadow-lg" style="object-position:50% 40%">
       </div>
     </div>
   </section>
@@ -449,7 +449,7 @@
         <!-- Photo from the 2026 race (the 2027 flyer image, assets/img/puzzles-5k-2027-flyer.png, was never added to the repo) -->
         <figure class="relative max-w-md mx-auto rotate-2 rounded-[28px] overflow-hidden shadow-xl border-8 border-white">
           <img src="assets/img/5k-2026/inclusion-sign.jpg" alt="A supporter in a Puzzles 5K 2026 shirt holding up a hand-painted Inclusion sign" loading="lazy"
-               class="w-full h-[420px] object-cover object-top">
+               class="w-full h-[420px] object-cover" style="object-position:50% 25%">
         </figure>
       </div>
     </div>
@@ -460,7 +460,7 @@
   <!-- ========================================= -->
   <section class="relative h-[340px] md:h-[420px] overflow-hidden">
     <img src="assets/img/5k-2026/start-line-runners.jpg" alt="Runners of all ages packed together at the 2026 start line" loading="lazy"
-         class="absolute inset-0 w-full h-full object-cover">
+         class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 37%">
     <div class="absolute inset-0 bg-gradient-to-r from-[#185AA6]/90 via-[#1E6FC8]/70 to-transparent"></div>
     <div class="relative z-10 h-full max-w-6xl mx-auto px-6 flex flex-col justify-center text-white">
       <p class="uppercase tracking-[0.2em] text-sm font-semibold text-[#FFE26A]">May 15, 2027</p>
