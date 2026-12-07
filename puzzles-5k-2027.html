@@ -117,6 +117,7 @@
   .reg .btn.ghost{background:transparent;color:var(--accent)}
   .reg .check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
   .reg .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
+  .reg .waiver-link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
   .reg aside{position:sticky;top:124px}
   .reg .tally{background:var(--ink);color:var(--bg);border-radius:12px;padding:20px}
@@ -566,7 +567,7 @@
         </section>
 
         <section class="panel">
-          <label class="check"><input type="checkbox" id="waiver"> <span><span id="waiverText">I agree to the event waiver and release of liability.</span> <span class="req">*</span></span></label>
+          <label class="check"><input type="checkbox" id="waiver"> <span><span id="waiverText">I agree to the <a href="assets/docs/puzzles-5k-2027-waiver.pdf" target="_blank" rel="noopener" class="waiver-link">event waiver and release of liability</a>.</span> <span class="req">*</span></span></label>
           <div class="err" id="waiverErr" hidden style="margin-top:6px">Please agree to the waiver to finish signing up.</div>
           <div style="margin-top:18px"><button type="submit" class="btn primary" id="submitBtn">Continue to payment</button></div>
           <div class="err" id="formErr" hidden style="margin-top:10px"></div>
@@ -716,9 +717,10 @@
     type = document.querySelector('input[name=type]:checked').value;
     const g = type==='group';
     $('indPanel').hidden = g; $('grpPanel').hidden = !g; $('rosterPanel').hidden = !g;
-    $('waiverText').textContent = g
-      ? 'I agree to the event waiver on behalf of every runner listed, and I have their permission to register them.'
-      : 'I agree to the event waiver and release of liability.';
+    const waiverLink = '<a href="assets/docs/puzzles-5k-2027-waiver.pdf" target="_blank" rel="noopener" class="waiver-link">';
+    $('waiverText').innerHTML = g
+      ? 'I agree to the ' + waiverLink + 'event waiver</a> on behalf of every runner listed, and I have their permission to register them.'
+      : 'I agree to the ' + waiverLink + 'event waiver and release of liability</a>.';
     if(g){ ensureMin(); syncSelf(); renderRunners(); } else tally();
     clearErrors();
   }));
