@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You're Registered — Puzzles 5K Festival 2027</title>
+  <link rel="icon" href="assets/img/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    body { background: #fffdf8; color: #16324F; }
+    h1, h2 { font-family: 'Fredoka', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-6 py-12">
+
+  <div class="bg-white rounded-[28px] shadow-xl p-10 md:p-14 max-w-2xl w-full text-center">
+    <img src="assets/img/One_Piece_Closer.jpeg"
+         onerror="this.style.display='none'"
+         alt="Puzzles 5K Festival" class="w-full h-44 object-cover rounded-2xl mb-8">
+    <img src="assets/img/logo.png" alt="Puzzles" class="h-16 mx-auto mb-6">
+    <h1 id="title" class="text-3xl md:text-4xl font-bold text-[#1E6FC8]">Confirming your registration...</h1>
+    <p id="message" class="mt-4 text-gray-600 leading-relaxed">Please don't close this page.</p>
+
+    <div id="details" class="mt-8 text-left hidden">
+      <div class="bg-[#EAF6FF] rounded-2xl p-5 text-sm text-[#16324F]">
+        <p><span class="font-semibold">When:</span> Saturday, May 15, 2027 · race starts at 12:00 PM</p>
+        <p class="mt-1"><span class="font-semibold">Where:</span> Candlewood Lake Park, Danbury, CT</p>
+      </div>
+      <div id="runnersWrap" class="mt-6 overflow-x-auto hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-gray-500 border-b">
+              <th class="py-2 pr-3">#</th><th class="py-2 pr-3">Runner</th><th class="py-2 pr-3">Timed</th><th class="py-2">Division</th>
+            </tr>
+          </thead>
+          <tbody id="runnersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <a href="puzzles-5k-2027.html"
+       class="inline-block mt-10 bg-[#1E6FC8] hover:bg-[#185AA6] text-white px-8 py-4 rounded-full font-semibold transition">
+      Back to the 5K Festival
+    </a>
+  </div>
+
+  <script>
+    const API_BASE = "https://puzzles-marathon-backend.onrender.com";
+
+    const titleEl = document.getElementById("title");
+    const msgEl = document.getElementById("message");
+    const sessionId = new URLSearchParams(window.location.search).get("session_id");
+
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("p5k2027") || "null"); } catch (_) {}
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function showDetails() {
+      document.getElementById("details").classList.remove("hidden");
+      if (saved && Array.isArray(saved.runners) && saved.runners.length) {
+        document.getElementById("runnersBody").innerHTML = saved.runners.map((r, i) =>
+          `<tr class="border-b last:border-0">
+             <td class="py-2 pr-3 text-gray-500">${i + 1}</td>
+             <td class="py-2 pr-3">${esc(r.name)}</td>
+             <td class="py-2 pr-3">${esc(r.timed)}</td>
+             <td class="py-2">${r.division ? esc(r.division) : "—"}</td>
+           </tr>`).join("");
+        document.getElementById("runnersWrap").classList.remove("hidden");
+      }
+    }
+
+    (async () => {
+      if (!sessionId) {
+        titleEl.textContent = "Missing payment info";
+        msgEl.textContent = "If you completed payment, please call (914) 589-1332 and we'll confirm your registration.";
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/finalize-registration`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId }),
+        });
+        if (!res.ok) throw new Error("finalize failed");
+
+        const isGroup = saved && saved.type === "group";
+        titleEl.textContent = "You're registered! 🧩";
+        msgEl.textContent =
+          (isGroup && saved.group_name
+            ? `${saved.group_name} is signed up for the Puzzles 5K Festival 2027. `
+            : "You're signed up for the Puzzles 5K Festival 2027. ") +
+          "A receipt is on its way to " + (saved && saved.email ? saved.email : "your inbox") +
+          ". We'll send race-day details closer to the event.";
+        showDetails();
+        sessionStorage.removeItem("p5k2027");
+      } catch (err) {
+        console.error(err);
+        titleEl.textContent = "Payment received";
+        msgEl.textContent = "Your payment went through, but we had trouble saving your details. Please call (914) 589-1332 and we'll make sure your registration is confirmed.";
+      }
+    })();
+  </script>
+</body>
+</html>

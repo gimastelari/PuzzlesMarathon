@@ -39,6 +39,13 @@ let db;
     )
   `);
 
+  // forwarded_at marks registrations already sent to Formspree, so refreshing
+  // a success page doesn't send a duplicate. Added to existing databases here.
+  const columns = await db.all("PRAGMA table_info(registrations)");
+  if (!columns.some(c => c.name === "forwarded_at")) {
+    await db.exec("ALTER TABLE registrations ADD COLUMN forwarded_at DATETIME");
+  }
+
   console.log("Database ready");
 })();
 
@@ -377,6 +384,81 @@ app.post("/create-wreath-session", async (req, res) => {
 });
 
 // =====================
+// PUZZLES 5K FESTIVAL 2027 — CREATE CHECKOUT SESSION
+// Individual: $20 early bird through Sun Jan 31, 2027 (11:59 PM Eastern), $25 after.
+// Running group: $20 per runner (min 6), early bird and regular.
+// Price and runner count are read from the saved registration on the
+// server so they can't be changed in the browser.
+// =====================
+app.post("/create-5k-2027-session", async (req, res) => {
+  try {
+    const { registrationId } = req.body;
+
+    const row = registrationId && await db.get(
+      "SELECT type, data FROM registrations WHERE id = ?",
+      registrationId
+    );
+    if (!row || row.type !== "5k_2027") {
+      return res.status(400).json({ error: "Registration not found" });
+    }
+    const data = JSON.parse(row.data);
+
+    const EARLY_BIRD_ENDS = Date.parse("2027-02-01T05:00:00Z");
+    const isEarlyBird = Date.now() < EARLY_BIRD_ENDS;
+    const GROUP_MIN = 6;
+    const GROUP_MAX = 200;
+
+    let unitAmount, quantity, name;
+    if (data.registration_type === "individual") {
+      unitAmount = isEarlyBird ? 2000 : 2500;
+      quantity = 1;
+      name = `Puzzles 5K Festival 2027 — Individual Runner${isEarlyBird ? " (Early Bird)" : ""}`;
+    } else if (data.registration_type === "group") {
+      quantity = Array.isArray(data.runners) ? data.runners.length : 0;
+      if (quantity < GROUP_MIN || quantity > GROUP_MAX) {
+        return res.status(400).json({ error: `Groups need between ${GROUP_MIN} and ${GROUP_MAX} runners` });
+      }
+      unitAmount = 2000;
+      name = `Puzzles 5K Festival 2027 — Running Group: ${String(data.group_name || "").slice(0, 80)}`;
+    } else {
+      return res.status(400).json({ error: "Invalid registration type" });
+    }
+
+    const email = String(data.email || "").trim();
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      payment_method_types: ["card"],
+      line_items: [{
+        price_data: {
+          currency: "usd",
+          product_data: { name },
+          unit_amount: unitAmount,
+        },
+        quantity,
+      }],
+      ...(validEmail && {
+        customer_email: email,
+        // receipt_email makes Stripe send a receipt even if receipts are off in the dashboard
+        payment_intent_data: {
+          receipt_email: email,
+          description: "Puzzles 5K Festival 2027 registration — Sat May 15, 2027, Candlewood Lake Park, Danbury CT",
+        },
+      }),
+      success_url: `https://puzzlesmarathon.com/puzzles-5k-2027-success.html?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `https://puzzlesmarathon.com/puzzles-5k-2027.html#registration`,
+      metadata: { registrationId: String(registrationId), type: "5k_2027" },
+    });
+
+    res.json({ url: session.url });
+  } catch (err) {
+    console.error("5K 2027 session error:", err);
+    res.status(500).json({ error: "Stripe error" });
+  }
+});
+
+// =====================
 // FINALIZE REGISTRATION (POST-PAYMENT)
 // =====================
 app.post("/finalize-registration", async (req, res) => {
@@ -406,11 +488,26 @@ app.post("/finalize-registration", async (req, res) => {
     const formspreeUrl = parsedData.formspreeUrl || req.body.formspreeUrl;
 
     if (formspreeUrl) {
-      await fetch(formspreeUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: row.data,
-      });
+      // Claim the registration first so a refresh (or two tabs) can't forward it twice.
+      const claim = await db.run(
+        "UPDATE registrations SET forwarded_at = CURRENT_TIMESTAMP WHERE id = ? AND forwarded_at IS NULL",
+        registrationId
+      );
+
+      if (claim.changes === 1) {
+        try {
+          const fsRes = await fetch(formspreeUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: row.data,
+          });
+          if (!fsRes.ok) throw new Error(`Formspree responded ${fsRes.status}`);
+        } catch (err) {
+          // Release the claim so the next visit to the success page retries.
+          await db.run("UPDATE registrations SET forwarded_at = NULL WHERE id = ?", registrationId);
+          throw err;
+        }
+      }
     }
 
     res.json({

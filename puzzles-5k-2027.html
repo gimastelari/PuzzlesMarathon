@@ -3,33 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Puzzles 5K Festival 2027 — Coming Soon</title>
+  <title>Puzzles 5K Festival 2027 | Runner Registration</title>
+  <meta name="description" content="Register for the Puzzles 5K Festival on Saturday, May 15, 2027 at Candlewood Lake Park in Danbury, CT. Race starts at 12:00 PM.">
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Fonts -->
+  <!-- Fonts (site fonts + registration form fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
   <style>
     *{ font-family:'Poppins',sans-serif; }
+    html{ scroll-behavior:smooth; }
+    body{ background:#fffdf8; color:#16324F; overflow-x:hidden; }
+    h1,h2,h3{ font-family:'Fredoka',sans-serif; }
+    .floating-puzzle{ position:absolute; opacity:0.08; z-index:0; pointer-events:none; }
+    section[id]{ scroll-margin-top:110px; }
+  </style>
 
-    body{
-      background:#fffdf8;
-      color:#16324F;
-      overflow-x:hidden;
-    }
+  <!-- ========================================= -->
+  <!-- REGISTRATION FORM STYLES                   -->
+  <!-- Original Big Puzzles 5K form styles, scoped to .reg so they
+       don't clash with the rest of the page. Accent set to the site blue. -->
+  <!-- ========================================= -->
+  <style>
+  .reg{
+    --bg:#f3f5f7; --surface:#ffffff; --ink:#14213a; --muted:#5b6578; --line:#d8dde6;
+    --accent:#1E6FC8; --accent-ink:#ffffff; --bib:#ffd23f; --bib-ink:#14213a;
+    --soft:#e6f0fb; --danger:#b42318; --ok:#1d7a46;
+    --f-display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --f-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+    background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;
+    padding-block:56px 64px;
+  }
+  .reg, .reg *{font-family:var(--f-body);box-sizing:border-box}
+  .reg [hidden]{display:none!important}
+  .reg .wrap{max-width:1080px;margin:0 auto;padding-left:16px;padding-right:16px}
+  .reg .reg-title{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(30px,4vw,40px);color:#1E6FC8;text-align:center;margin:0}
+  .reg .reg-intro{text-align:center;color:var(--muted);margin:8px auto 24px;max-width:56ch}
 
-    h1,h2{ font-family:'Fredoka',sans-serif; }
+  .reg .preview-note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--muted)}
+  .reg .preview-note b{color:var(--ink)}
 
-    .floating-puzzle{
-      position:absolute;
-      opacity:0.08;
-      z-index:0;
-      pointer-events:none;
-    }
+  .reg .cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+  .reg form{display:grid;gap:20px}
+  .reg .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .reg .panel h2{font-family:var(--f-display);font-weight:700;font-size:28px;text-transform:uppercase;margin:0 0 4px;letter-spacing:.01em;line-height:1.2}
+  .reg .panel .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+  .reg .choose{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .reg .choice{position:relative}
+  .reg .choice input{position:absolute;opacity:0;inset:0}
+  .reg .choice label{display:block;height:100%;border:2px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;background:var(--surface)}
+  .reg .choice label strong{display:block;font-family:var(--f-display);font-size:24px;text-transform:uppercase;line-height:1.1}
+  .reg .choice label span{color:var(--muted);font-size:14px}
+  .reg .choice input:checked + label{border-color:var(--accent);background:var(--soft)}
+  .reg .choice input:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
+
+  .reg .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .reg .field{display:grid;gap:6px;min-width:0}
+  .reg .field.full{grid-column:1/-1}
+  .reg label.lbl, .reg .lbl{font-size:13px;font-weight:600}
+  .reg .req{color:var(--danger)}
+  .reg input[type=text],.reg input[type=email],.reg input[type=tel],.reg input[type=number],.reg select{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .reg input:focus-visible,.reg select:focus-visible,.reg button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+  .reg .invalid{border-color:var(--danger)!important;box-shadow:0 0 0 1px var(--danger)}
+  .reg .hint{font-size:13px;color:var(--muted)}
+  .reg .err{font-size:13px;color:var(--danger)}
+
+  .reg .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg);gap:2px}
+  .reg .seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:6px 16px;border-radius:999px;cursor:pointer}
+  .reg .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+  .reg .timing{display:grid;gap:14px;border-top:1px dashed var(--line);margin-top:4px;padding-top:16px}
+  .reg .timing-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .reg .division{font-family:var(--f-mono);font-size:12px;background:var(--bib);color:var(--bib-ink);padding:3px 8px;border-radius:4px;white-space:nowrap}
+
+  .reg .roster-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .reg .count{font-family:var(--f-mono);font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+  .reg .count.ok{color:var(--ok);border-color:var(--ok)}
+  .reg .count.short{color:var(--danger);border-color:var(--danger)}
+  .reg .bulk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .reg .runners{display:grid;gap:10px}
+  .reg .runner{display:grid;grid-template-columns:36px minmax(0,1.4fr) auto minmax(0,.6fr) minmax(0,.9fr) 36px;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+  .reg .runner .n{font-family:var(--f-display);font-weight:900;font-size:24px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+  .reg .runner .cap{font-family:var(--f-mono);font-size:10px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+  .reg .runner input,.reg .runner select{background:var(--surface)}
+  .reg .runner input:disabled,.reg .runner select:disabled{opacity:.4}
+  .reg .icon-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+  .reg .icon-btn:disabled{opacity:.35;cursor:not-allowed}
+  .reg .mini-lbl{display:none}
+
+  .reg .btn{font:inherit;font-weight:700;border-radius:10px;padding:12px 18px;cursor:pointer;border:2px solid var(--accent)}
+  .reg .btn.primary{background:var(--accent);color:var(--accent-ink);font-size:17px;width:100%}
+  .reg .btn.ghost{background:transparent;color:var(--accent)}
+  .reg .check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+  .reg .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
+
+  .reg aside{position:sticky;top:124px}
+  .reg .tally{background:var(--ink);color:var(--bg);border-radius:12px;padding:20px}
+  .reg .tally h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;opacity:.75;font-weight:500}
+  .reg .tally dl{margin:0;display:grid;gap:10px}
+  .reg .tally div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(127,127,127,.3);padding-bottom:8px}
+  .reg .tally dt{font-size:14px;opacity:.8}
+  .reg .tally dd{margin:0;font-family:var(--f-display);font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+  .reg .tally p{font-size:13px;opacity:.75;margin:12px 0 0}
+
+  .reg .confirm h2{color:var(--ok)}
+  .reg .conf-table-wrap{overflow-x:auto}
+  .reg table{border-collapse:collapse;width:100%;font-size:14px}
+  .reg th,.reg td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .reg th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500}
+  .reg td.num{font-variant-numeric:tabular-nums}
+
+  @media (max-width:860px){
+    .reg .cols{grid-template-columns:1fr}
+    .reg aside{position:static;order:-1}
+    .reg .tally dl{grid-template-columns:repeat(2,1fr);gap:12px}
+    .reg .tally div{flex-direction:column;border:0;padding:0}
+  }
+  @media (max-width:640px){
+    .reg .grid2,.reg .choose{grid-template-columns:1fr}
+    .reg .runner{grid-template-columns:32px 1fr 36px;grid-template-areas:"n name x" "n timed timed" "n age gender"}
+    .reg .runner .n{grid-area:n;align-self:start;padding-top:8px}
+    .reg .runner .r-name{grid-area:name}.reg .runner .r-timed{grid-area:timed}
+    .reg .runner .r-age{grid-area:age}.reg .runner .r-gender{grid-area:gender}.reg .runner .r-x{grid-area:x}
+    .reg .mini-lbl{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+  }
+  @media (prefers-reduced-motion:reduce){.reg *{transition:none!important}}
   </style>
 </head>
 
@@ -47,48 +152,657 @@
   </header>
 
   <!-- ========================================= -->
-  <!-- COMING SOON -->
+  <!-- HERO -->
   <!-- ========================================= -->
-  <section class="relative min-h-[75vh] flex items-center justify-center px-6 py-20 overflow-hidden">
+  <section class="relative px-6 pt-16 pb-12 overflow-hidden">
+    <div class="floating-puzzle top-6 left-6 text-[160px]">🧩</div>
+    <div class="floating-puzzle bottom-0 right-6 text-[160px]">🧩</div>
 
-    <div class="floating-puzzle top-10 left-10 text-[160px]">🧩</div>
-    <div class="floating-puzzle bottom-10 right-10 text-[160px]">🧩</div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-[#1E6FC8] text-white text-sm font-semibold uppercase tracking-[0.2em] px-5 py-2 rounded-full">
+        Second Year!
+      </span>
 
-    <div class="relative z-10 max-w-xl w-full text-center bg-white rounded-[28px] shadow-xl p-10 md:p-14">
-
-      <p class="uppercase tracking-[0.2em] font-semibold text-sm text-[#1E6FC8]">2027</p>
-
-      <h1 class="mt-4 text-4xl md:text-5xl font-bold text-[#1E6FC8]">
-        Puzzles 5K Festival
+      <h1 class="mt-6 text-4xl md:text-6xl font-bold text-[#1E6FC8]">
+        Puzzles 5K Festival 2027
       </h1>
+      <p class="mt-3 text-2xl md:text-3xl font-semibold text-[#D84B4B]">Run for Inclusion</p>
 
-      <p class="mt-6 text-2xl font-semibold text-[#D84B4B]">
-        Coming Soon
+      <p class="mt-6 text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
+        A day of inclusion, community and fun. Every step supports special needs inclusive
+        events and programs, especially our Puzzles Special Needs Summer Camp.
       </p>
 
-      <p class="mt-6 text-gray-600 leading-relaxed">
-        We're planning our next community 5K festival for 2027. Date, location,
-        and registration details will be announced here as soon as they're ready —
-        check back soon or follow our other events in the meantime.
-      </p>
-
-      <div class="flex flex-wrap justify-center gap-5 mt-10">
-
-        <a href="events-and-programs.html"
-           class="bg-[#1E6FC8] hover:bg-[#185AA6] text-white px-8 py-4 rounded-full font-semibold transition">
-          See Current Events
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <a href="#registration" data-reg-type="individual" class="bg-[#1E6FC8] hover:bg-[#185AA6] text-white px-8 py-4 rounded-full font-semibold transition shadow-md">
+          Register as an Individual
         </a>
-
-        <a href="index.html"
-           class="bg-[#8ED1FF] hover:bg-[#76c4f7] text-[#1E6FC8] px-8 py-4 rounded-full font-semibold transition">
-          Back to Home
+        <a href="#registration" data-reg-type="group" class="bg-[#D84B4B] hover:bg-[#c03e3e] text-white px-8 py-4 rounded-full font-semibold transition shadow-md">
+          Register as a Group
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- EVENT DETAILS BAR -->
+  <!-- ========================================= -->
+  <section class="px-6">
+    <div class="max-w-5xl mx-auto bg-[#1E6FC8] text-white rounded-[28px] shadow-xl p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-[#8ED1FF] text-xs uppercase tracking-widest font-semibold">Date</p>
+        <p class="mt-1 font-semibold">Saturday, May 15, 2027</p>
+      </div>
+      <div>
+        <p class="text-[#8ED1FF] text-xs uppercase tracking-widest font-semibold">Race Start</p>
+        <p class="mt-1 font-semibold text-[#FFE26A]">12:00 PM</p>
+      </div>
+      <div>
+        <p class="text-[#8ED1FF] text-xs uppercase tracking-widest font-semibold">Festival Hours</p>
+        <p class="mt-1 font-semibold">10:00 AM to 5:00 PM</p>
+      </div>
+      <div>
+        <p class="text-[#8ED1FF] text-xs uppercase tracking-widest font-semibold">Location</p>
+        <p class="mt-1 font-semibold">Candlewood Lake Park, Danbury, CT</p>
+      </div>
+    </div>
+    <p class="text-center text-sm text-gray-500 mt-4">Rain date: Sunday, May 16, 2027 · Distance: 5 km / 3.1 mi</p>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- WAYS TO RUN -->
+  <!-- ========================================= -->
+  <section id="ways-to-run" class="px-6 py-20">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-[#1E6FC8]">Choose How You Run</h2>
+      <p class="text-center text-gray-600 mt-3">Run it, walk it, or race it. Sign up on your own or bring your crew.</p>
+
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+        <div class="bg-white rounded-[28px] shadow-xl p-8 md:p-10 flex flex-col border-t-8 border-[#1E6FC8]">
+          <div class="text-4xl">🏃</div>
+          <h3 class="mt-4 text-2xl font-bold text-[#1E6FC8]">Individual</h3>
+          <p class="mt-1 text-sm font-semibold text-[#D84B4B]">$20 early bird through Jan 31, then $25</p>
+          <ul class="mt-6 space-y-3 text-gray-700 flex-1">
+            <li class="flex gap-3"><span class="text-[#1E6FC8] font-bold">✓</span> Entry into the 5K, timed or untimed</li>
+            <li class="flex gap-3"><span class="text-[#1E6FC8] font-bold">✓</span> Timed runners get an official finish time and age-group results</li>
+            <li class="flex gap-3"><span class="text-[#1E6FC8] font-bold">✓</span> Official Puzzles 5K Festival race shirt</li>
+            <li class="flex gap-3"><span class="text-[#1E6FC8] font-bold">✓</span> Full access to the festival and its activities</li>
+            <!-- TODO: confirm 2027 medal / giveaway details -->
+            <li class="flex gap-3"><span class="text-[#1E6FC8] font-bold">✓</span> Race giveaway details coming soon</li>
+          </ul>
+          <a href="#registration" data-reg-type="individual" class="mt-8 text-center bg-[#1E6FC8] hover:bg-[#185AA6] text-white px-8 py-4 rounded-full font-semibold transition">
+            Register as an Individual
+          </a>
+        </div>
+
+        <div class="bg-white rounded-[28px] shadow-xl p-8 md:p-10 flex flex-col border-t-8 border-[#D84B4B]">
+          <div class="text-4xl">👨‍👩‍👧‍👦</div>
+          <h3 class="mt-4 text-2xl font-bold text-[#D84B4B]">Running Group</h3>
+          <p class="mt-1 text-sm font-semibold text-[#1E6FC8]">$20 per runner</p>
+          <p class="mt-6 text-gray-700">
+            For families, friends, running clubs, businesses, schools, and organizations
+            that want to take part together.
+          </p>
+          <ul class="mt-4 space-y-3 text-gray-700 flex-1">
+            <li class="flex gap-3"><span class="text-[#D84B4B] font-bold">✓</span> Minimum 6 runners, no maximum</li>
+            <li class="flex gap-3"><span class="text-[#D84B4B] font-bold">✓</span> One group contact registers the whole team</li>
+            <li class="flex gap-3"><span class="text-[#D84B4B] font-bold">✓</span> Each runner chooses timed or untimed</li>
+            <li class="flex gap-3"><span class="text-[#D84B4B] font-bold">✓</span> Every member gets the full runner experience</li>
+          </ul>
+          <a href="#registration" data-reg-type="group" class="mt-8 text-center bg-[#D84B4B] hover:bg-[#c03e3e] text-white px-8 py-4 rounded-full font-semibold transition">
+            Register as a Group
+          </a>
+        </div>
 
       </div>
 
+      <div class="mt-8 bg-[#EAF6FF] rounded-2xl p-6 text-center text-gray-700">
+        <span class="font-semibold text-[#1E6FC8]">Sponsoring the festival?</span>
+        Every sponsorship level includes 8 to 15 runner/walker spots for your team.
+        <a href="tel:9145891332" class="font-semibold text-[#1E6FC8] underline">Call us</a> to learn more.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- RACE DAY SCHEDULE -->
+  <!-- ========================================= -->
+  <section id="schedule" class="px-6 py-16 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-[#1E6FC8]">Race Day Schedule</h2>
+      <div class="mt-10 divide-y divide-gray-100">
+        <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">10:00 AM</span><span>Gates open</span></div>
+        <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">10:45 AM</span><span>Ribbon cutting</span></div>
+        <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">11:30 AM</span><span>Group stretch with Orangetheory</span></div>
+        <div class="flex gap-6 py-4 bg-[#FFF8D6] rounded-xl px-3 -mx-3"><span class="w-28 shrink-0 font-bold text-[#D84B4B]">12:00 PM</span><span class="font-semibold">5K race begins</span></div>
+        <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">12:15 PM</span><span>5K walk begins</span></div>
+        <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">2:00 PM</span><span>Awards</span></div>
+        <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">5:00 PM</span><span>Closing remarks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- RACE INFORMATION -->
+  <!-- ========================================= -->
+  <section id="race-info" class="px-6 py-20">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-[#1E6FC8]">Race Information</h2>
+
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+        <div class="bg-white rounded-[28px] shadow-xl p-8">
+          <h3 class="text-xl font-bold text-[#1E6FC8]">🗺️ Course &amp; Route Map</h3>
+          <!-- TODO: add route map image, start line and finish line once the course is confirmed -->
+          <div class="mt-5 h-48 rounded-2xl bg-[#EAF6FF] border-2 border-dashed border-[#8ED1FF] flex items-center justify-center text-center px-6">
+            <p class="text-[#1E6FC8] font-medium">Course map, start line and finish line will be posted once the route is finalized.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-[28px] shadow-xl p-8">
+          <h3 class="text-xl font-bold text-[#1E6FC8]">📍 Arrival &amp; Check-In</h3>
+          <ul class="mt-5 space-y-3 text-gray-700">
+            <li>Gates open at <strong>10:00 AM</strong>. Give yourself time to park, check in and warm up before the 12:00 PM start.</li>
+            <li><strong>Runner Check-In</strong> is near the main entrance, beside the fitness equipment area.</li>
+            <li>First aid and EMTs are stationed at the entrance next to check-in.</li>
+            <!-- TODO: add parking lots and shuttle schedule once confirmed -->
+            <li>Parking and shuttle details will be shared closer to race day.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-[28px] shadow-xl p-8">
+          <h3 class="text-xl font-bold text-[#1E6FC8]">🌦️ Weather Plan</h3>
+          <p class="mt-5 text-gray-700">
+            We run rain or shine in a light drizzle. If severe weather is expected, the festival
+            moves to <strong>Sunday, May 16, 2027</strong>. We'll announce any change within 48 hours
+            of the event.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[28px] shadow-xl p-8">
+          <h3 class="text-xl font-bold text-[#1E6FC8]">💙 Accessibility</h3>
+          <p class="mt-5 text-gray-700">
+            Accessible parking and restrooms are available. Our Sensory Zone offers a calm, quiet space
+            staffed by volunteer BCBAs and RBTs, open to every runner and family.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- MORE THAN A RACE -->
+  <!-- ========================================= -->
+  <section id="festival" class="px-6 py-20 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-[#1E6FC8]">More Than a Race</h2>
+      <p class="text-center text-gray-600 mt-3 max-w-2xl mx-auto">
+        After you cross the finish line, stay for a full day of festival fun with your family and friends.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 mt-12 text-center">
+        <div class="rounded-2xl p-5 bg-[#FDE7EE]"><div class="text-3xl">🎪</div><p class="mt-2 font-semibold">Kids Zone</p><p class="text-xs text-gray-600 mt-1">Bounce houses, games &amp; more</p></div>
+        <div class="rounded-2xl p-5 bg-[#E6F4E6]"><div class="text-3xl">🛍️</div><p class="mt-2 font-semibold">Vendor Village</p><p class="text-xs text-gray-600 mt-1">Local businesses &amp; resources</p></div>
+        <div class="rounded-2xl p-5 bg-[#E3F0FF]"><div class="text-3xl">🎵</div><p class="mt-2 font-semibold">Live Music</p><p class="text-xs text-gray-600 mt-1">Live stage all day</p></div>
+        <div class="rounded-2xl p-5 bg-[#FFF4D6]"><div class="text-3xl">🌮</div><p class="mt-2 font-semibold">Food Trucks</p><p class="text-xs text-gray-600 mt-1">Local Danbury favorites</p></div>
+        <div class="rounded-2xl p-5 bg-[#EFE6FA]"><div class="text-3xl">🐐</div><p class="mt-2 font-semibold">Petting Zoo</p><p class="text-xs text-gray-600 mt-1">Meet, feed &amp; make memories</p></div>
+        <div class="rounded-2xl p-5 bg-[#FFEBDD]"><div class="text-3xl">🧘</div><p class="mt-2 font-semibold">Sensory Zone</p><p class="text-xs text-gray-600 mt-1">A calm space for all</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- IMPACT + FLYER -->
+  <!-- ========================================= -->
+  <section class="px-6 py-20">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#1E6FC8]">Every Step Counts</h2>
+        <p class="mt-4 text-gray-600 leading-relaxed">
+          Puzzles is a local nonprofit creating inclusive events, programs, and opportunities for
+          individuals with special needs and their families. Here's what our first festival made possible.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mt-8 text-center">
+          <div class="bg-white rounded-2xl shadow-md p-5"><p class="text-3xl font-bold text-[#1E6FC8]">900</p><p class="text-xs text-gray-600 mt-1">runners</p></div>
+          <div class="bg-white rounded-2xl shadow-md p-5"><p class="text-3xl font-bold text-[#3BA54A]">70</p><p class="text-xs text-gray-600 mt-1">local businesses</p></div>
+          <div class="bg-white rounded-2xl shadow-md p-5"><p class="text-3xl font-bold text-[#D84B4B]">$25K</p><p class="text-xs text-gray-600 mt-1">raised for inclusive programs</p></div>
+        </div>
+        <p class="mt-8 text-lg font-semibold text-[#1E6FC8]">Together we make a bigger, kinder, more inclusive community!</p>
+      </div>
+
+      <div>
+        <img src="assets/img/puzzles-5k-2027-flyer.png" alt="Puzzles 5K Festival 2027 flyer: Saturday, May 15, 2027 at Candlewood Lake, Danbury CT"
+             class="w-full max-w-md mx-auto rounded-[28px] shadow-xl">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- REGISTRATION (saves via backend /save-registration, pays via Stripe, forwards to Formspree on success) -->
+  <!-- ========================================= -->
+  <section id="registration" class="reg">
+    <div class="wrap">
+      <h2 class="reg-title">Register for the 5K</h2>
+      <p class="reg-intro">Choose timed if you want an official finish time and a spot in the age-group results.</p>
+
+  <div class="cols" style="margin-top:20px">
+    <div>
+      <form id="regForm" novalidate>
+        <section class="panel">
+          <h2>How are you signing up?</h2>
+          <p class="sub">Groups need at least 6 runners. There's no maximum.</p>
+          <div class="choose" role="radiogroup" aria-label="Registration type">
+            <div class="choice">
+              <input type="radio" name="type" id="typeInd" value="individual" checked>
+              <label for="typeInd"><strong>Individual</strong><span>Just me</span></label>
+            </div>
+            <div class="choice">
+              <input type="radio" name="type" id="typeGrp" value="group">
+              <label for="typeGrp"><strong>Running group</strong><span>I'm registering 6 or more people</span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Individual -->
+        <section class="panel" id="indPanel">
+          <h2>Your details</h2>
+          <p class="sub">We'll send your confirmation and race-day info here.</p>
+          <div class="grid2">
+            <div class="field"><label class="lbl" for="iFirst">First name <span class="req">*</span></label><input type="text" id="iFirst" autocomplete="given-name" required></div>
+            <div class="field"><label class="lbl" for="iLast">Last name <span class="req">*</span></label><input type="text" id="iLast" autocomplete="family-name" required></div>
+            <div class="field"><label class="lbl" for="iEmail">Email <span class="req">*</span></label><input type="email" id="iEmail" autocomplete="email" required></div>
+            <div class="field"><label class="lbl" for="iPhone">Phone</label><input type="tel" id="iPhone" autocomplete="tel"></div>
+          </div>
+          <div class="timing" style="margin-top:18px">
+            <div class="timing-row">
+              <span class="lbl" id="iTimedLbl">Would you like to be timed? <span class="req">*</span></span>
+              <div class="seg" role="group" aria-labelledby="iTimedLbl" id="iTimed">
+                <button type="button" data-v="yes" aria-pressed="false">Yes</button>
+                <button type="button" data-v="no" aria-pressed="false">No</button>
+              </div>
+            </div>
+            <div class="err" id="iTimedErr" hidden>Choose Yes or No.</div>
+            <div class="grid2" id="iTimingFields" hidden>
+              <div class="field"><label class="lbl" for="iAge">Age on race day <span class="req">*</span></label><input type="number" id="iAge" min="4" max="100" inputmode="numeric"></div>
+              <div class="field"><label class="lbl" for="iGender">Gender <span class="req">*</span></label>
+                <select id="iGender"><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option></select></div>
+              <div class="field full"><span class="hint">Age division: <span class="division" id="iDiv">—</span></span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Group -->
+        <section class="panel" id="grpPanel" hidden>
+          <h2>Group details</h2>
+          <p class="sub">You're the group contact. We'll send everyone's confirmation to you.</p>
+          <div class="grid2">
+            <div class="field full"><label class="lbl" for="gName">Group name <span class="req">*</span></label><input type="text" id="gName" placeholder="e.g. Danbury Dawn Patrol"></div>
+            <div class="field"><label class="lbl" for="gContact">Your full name <span class="req">*</span></label><input type="text" id="gContact" autocomplete="name"></div>
+            <div class="field"><label class="lbl" for="gEmail">Your email <span class="req">*</span></label><input type="email" id="gEmail" autocomplete="email"></div>
+            <div class="field"><label class="lbl" for="gPhone">Your phone</label><input type="tel" id="gPhone" autocomplete="tel"></div>
+            <div class="field" style="align-self:end"><label class="check"><input type="checkbox" id="gSelf" checked> I'm running too (adds me as runner 1)</label></div>
+          </div>
+        </section>
+
+        <section class="panel" id="rosterPanel" hidden>
+          <div class="roster-head">
+            <div>
+              <h2>Runners</h2>
+              <p class="sub" style="margin:0">For timed runners, add their age on race day and gender.</p>
+            </div>
+            <span class="count short" id="count">0 / 6 minimum</span>
+          </div>
+          <div class="roster-head">
+            <div class="bulk">Set everyone to timed:
+              <div class="seg" role="group" aria-label="Set all runners timed">
+                <button type="button" id="allYes" aria-pressed="false">Yes</button>
+                <button type="button" id="allNo" aria-pressed="false">No</button>
+              </div>
+            </div>
+          </div>
+          <div class="runners" id="runners"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <button type="button" class="btn ghost" id="addOne">+ Add runner</button>
+            <button type="button" class="btn ghost" id="addFive">+ Add 5 runners</button>
+          </div>
+          <div class="err" id="rosterErr" hidden style="margin-top:10px"></div>
+        </section>
+
+        <section class="panel">
+          <label class="check"><input type="checkbox" id="waiver"> <span><span id="waiverText">I agree to the event waiver and release of liability.</span> <span class="req">*</span></span></label>
+          <div class="err" id="waiverErr" hidden style="margin-top:6px">Please agree to the waiver to finish signing up.</div>
+          <div style="margin-top:18px"><button type="submit" class="btn primary" id="submitBtn">Continue to payment</button></div>
+          <div class="err" id="formErr" hidden style="margin-top:10px"></div>
+        </section>
+      </form>
+
     </div>
 
+    <aside>
+      <div class="tally">
+        <h3>Your registration</h3>
+        <dl>
+          <div><dt>Runners</dt><dd id="tRunners">1</dd></div>
+          <div><dt>Timed</dt><dd id="tTimed">0</dd></div>
+          <div><dt>Untimed</dt><dd id="tUntimed">0</dd></div>
+          <div><dt>Total</dt><dd id="tTotal">$20</dd></div>
+        </dl>
+        <p id="tNote">Individual entry</p>
+      </div>
+    </aside>
+  </div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const MIN = 6;
+  const API_BASE = "https://puzzles-marathon-backend.onrender.com";
+  const FORMSPREE_URL = "https://formspree.io/f/moewqzyb";
+  // Display only: the real price is decided by the server (/create-5k-2027-session).
+  const EARLY_BIRD_ENDS = Date.parse("2027-02-01T05:00:00Z"); // Jan 31, 2027 11:59 PM Eastern
+  const INDIVIDUAL_PRICE = Date.now() < EARLY_BIRD_ENDS ? 20 : 25;
+  const GROUP_PRICE = 20;
+  let type = 'individual';
+  let iTimed = null;
+  let runners = [];
+  let uid = 0;
+
+  function division(age, gender){
+    age = parseInt(age,10);
+    if(!age || !gender) return '—';
+    const g = gender==='Female'?'F':gender==='Male'?'M':'NB';
+    let band;
+    if(age<15) band='14 & under';
+    else if(age<20) band='15–19';
+    else if(age>=60) band='60+';
+    else { const lo=Math.floor(age/10)*10; band=lo+'–'+(lo+9); }
+    return g+' '+band;
+  }
+
+  /* ---------- Individual ---------- */
+  function setSeg(seg, v){
+    seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===v)));
+  }
+  $('iTimed').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    iTimed = b.dataset.v; setSeg($('iTimed'), iTimed);
+    $('iTimingFields').hidden = iTimed!=='yes';
+    $('iTimedErr').hidden = true; tally();
+  });
+  ['iAge','iGender'].forEach(id=>$(id).addEventListener('input',()=>{
+    $('iDiv').textContent = division($('iAge').value, $('iGender').value);
+    $(id).classList.remove('invalid');
+  }));
+
+  /* ---------- Group roster ---------- */
+  function blank(){ return {id:++uid, name:'', timed:null, age:'', gender:'', self:false}; }
+  function ensureMin(){ while(runners.length<MIN) runners.push(blank()); }
+
+  function syncSelf(){
+    const on = $('gSelf').checked;
+    const existing = runners.find(r=>r.self);
+    if(on && !existing){
+      const empty = runners.findIndex(r=>!r.name);
+      const r = empty>-1 ? runners.splice(empty,1)[0] : blank();
+      r.self = true; r.name = $('gContact').value;
+      runners.unshift(r);
+    } else if(!on && existing){
+      existing.self = false;
+    } else if(on && existing){
+      existing.name = $('gContact').value;
+    }
+  }
+
+  function renderRunners(){
+    const box = $('runners'); box.innerHTML='';
+    runners.forEach((r,i)=>{
+      const row = document.createElement('div'); row.className='runner'; row.dataset.id=r.id;
+      const canRemove = runners.length>MIN;
+      row.innerHTML = `
+        <div class="n">${i+1}</div>
+        <div class="r-name field"><span class="mini-lbl">Full name</span>
+          ${r.self?'<span class="cap">Group contact</span>':''}
+          <input type="text" id="rn-${r.id}" aria-label="Runner ${i+1} full name" placeholder="Full name" value="${esc(r.name)}" ${r.self?'readonly':''}></div>
+        <div class="r-timed"><span class="mini-lbl">Timed?</span>
+          <div class="seg" role="group" aria-label="Runner ${i+1} timed">
+            <button type="button" data-v="yes" aria-pressed="${r.timed==='yes'}">Timed</button>
+            <button type="button" data-v="no" aria-pressed="${r.timed==='no'}">Untimed</button>
+          </div></div>
+        <div class="r-age"><span class="mini-lbl">Age</span>
+          <input type="number" id="ra-${r.id}" aria-label="Runner ${i+1} age" placeholder="Age" min="4" max="100" inputmode="numeric" value="${esc(r.age)}" ${r.timed==='yes'?'':'disabled'}></div>
+        <div class="r-gender"><span class="mini-lbl">Gender</span>
+          <select id="rg-${r.id}" aria-label="Runner ${i+1} gender" ${r.timed==='yes'?'':'disabled'}>
+            <option value="">Gender</option>
+            ${['Female','Male','Non-binary'].map(g=>`<option ${r.gender===g?'selected':''}>${g}</option>`).join('')}
+          </select></div>
+        <div class="r-x"><button type="button" class="icon-btn" aria-label="Remove runner ${i+1}" ${canRemove?'':'disabled title="Groups need at least 6 runners"'}>×</button></div>`;
+      box.appendChild(row);
+    });
+    tally();
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function find(el){ const row=el.closest('.runner'); return row && runners.find(r=>r.id==row.dataset.id); }
+
+  $('runners').addEventListener('input', e=>{
+    const r = find(e.target); if(!r) return;
+    e.target.classList.remove('invalid');
+    if(e.target.id.startsWith('rn-')){ r.name=e.target.value; tally(); }
+    if(e.target.id.startsWith('ra-')) r.age=e.target.value;
+    if(e.target.id.startsWith('rg-')) r.gender=e.target.value;
+  });
+  $('runners').addEventListener('change', e=>{
+    const r = find(e.target); if(r && e.target.id.startsWith('rg-')) r.gender=e.target.value;
+  });
+  $('runners').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const r = find(b); if(!r) return;
+    if(b.classList.contains('icon-btn')){
+      if(runners.length<=MIN) return;
+      runners = runners.filter(x=>x!==r);
+      if(r.self) $('gSelf').checked=false;
+    } else if(b.dataset.v){
+      r.timed = b.dataset.v;
+    }
+    renderRunners();
+  });
+  $('addOne').addEventListener('click',()=>{ runners.push(blank()); renderRunners(); focusLast(); });
+  $('addFive').addEventListener('click',()=>{ for(let i=0;i<5;i++) runners.push(blank()); renderRunners(); });
+  function focusLast(){ const r=runners[runners.length-1]; const el=$('rn-'+r.id); el && el.focus(); }
+  $('allYes').addEventListener('click',()=>{ runners.forEach(r=>r.timed='yes'); renderRunners(); });
+  $('allNo').addEventListener('click',()=>{ runners.forEach(r=>r.timed='no'); renderRunners(); });
+  $('gSelf').addEventListener('change',()=>{ syncSelf(); renderRunners(); });
+  $('gContact').addEventListener('input',()=>{
+    const s = runners.find(r=>r.self); if(s){ s.name=$('gContact').value; const el=$('rn-'+s.id); if(el) el.value=s.name; tally(); }
+  });
+
+  /* ---------- Type switch ---------- */
+  document.querySelectorAll('input[name=type]').forEach(r=>r.addEventListener('change',()=>{
+    type = document.querySelector('input[name=type]:checked').value;
+    const g = type==='group';
+    $('indPanel').hidden = g; $('grpPanel').hidden = !g; $('rosterPanel').hidden = !g;
+    $('waiverText').textContent = g
+      ? 'I agree to the event waiver on behalf of every runner listed, and I have their permission to register them.'
+      : 'I agree to the event waiver and release of liability.';
+    if(g){ ensureMin(); syncSelf(); renderRunners(); } else tally();
+    clearErrors();
+  }));
+
+  /* ---------- Tally ---------- */
+  function tally(){
+    let n, t, u;
+    if(type==='group'){
+      n = runners.length; t = runners.filter(r=>r.timed==='yes').length; u = runners.filter(r=>r.timed==='no').length;
+      const named = runners.filter(r=>r.name.trim()).length;
+      const c = $('count');
+      c.textContent = `${named} named · ${n} spots · min ${MIN}`;
+      c.className = 'count ' + (named>=MIN ? 'ok' : 'short');
+      $('tNote').textContent = (named>=MIN ? 'Group meets the 6-runner minimum.' : `Add ${MIN-named} more named runner${MIN-named===1?'':'s'} to reach the minimum.`) + ` $${GROUP_PRICE} per named runner.`;
+      $('tTotal').textContent = '$' + (named * GROUP_PRICE);
+    } else {
+      n = 1; t = iTimed==='yes'?1:0; u = iTimed==='no'?1:0;
+      $('tNote').textContent = INDIVIDUAL_PRICE===20 ? 'Individual entry · early bird price through Jan 31' : 'Individual entry';
+      $('tTotal').textContent = '$' + INDIVIDUAL_PRICE;
+    }
+    $('tRunners').textContent=n; $('tTimed').textContent=t; $('tUntimed').textContent=u;
+  }
+
+  /* ---------- Validation & submit ---------- */
+  function clearErrors(){
+    document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));
+    ['iTimedErr','rosterErr','waiverErr','formErr'].forEach(id=>$(id).hidden=true);
+  }
+  function need(id, test){ const el=$(id); const ok = test ? test(el.value) : el.value.trim()!==''; if(!ok) el.classList.add('invalid'); return ok; }
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  const ageOk = v => { const a=parseInt(v,10); return a>=4 && a<=100; };
+
+  $('regForm').addEventListener('submit', e=>{
+    e.preventDefault(); clearErrors();
+    let ok = true, msgs = [];
+    if(type==='individual'){
+      ok = need('iFirst') & need('iLast') & need('iEmail', emailOk);
+      if(!iTimed){ $('iTimedErr').hidden=false; ok=false; }
+      if(iTimed==='yes'){ if(!need('iAge', ageOk)) {ok=false; msgs.push('Enter an age between 4 and 100.');} if(!need('iGender')) ok=false; }
+    } else {
+      ok = need('gName') & need('gContact') & need('gEmail', emailOk);
+      const named = runners.filter(r=>r.name.trim());
+      let rosterMsgs = [];
+      if(named.length<MIN) rosterMsgs.push(`Groups need at least ${MIN} runners. You have ${named.length} named.`);
+      runners.forEach(r=>{
+        const filled = r.name.trim();
+        if(!filled){ if(r.timed||r.age||r.gender){ $('rn-'+r.id).classList.add('invalid'); rosterMsgs.push('Add a name for each runner you filled in, or remove the row.'); } return; }
+        if(!r.timed){ rosterMsgs.push(`Choose Timed or Untimed for ${r.name}.`); }
+        if(r.timed==='yes'){
+          if(!ageOk(r.age)){ $('ra-'+r.id).classList.add('invalid'); rosterMsgs.push(`Add an age (4–100) for ${r.name}.`); }
+          if(!r.gender){ $('rg-'+r.id).classList.add('invalid'); rosterMsgs.push(`Add a gender for ${r.name}.`); }
+        }
+      });
+      rosterMsgs = [...new Set(rosterMsgs)];
+      if(rosterMsgs.length){ ok=false; $('rosterErr').innerHTML = rosterMsgs.slice(0,4).map(esc).join('<br>') + (rosterMsgs.length>4?`<br>+ ${rosterMsgs.length-4} more`:''); $('rosterErr').hidden=false; }
+    }
+    if(!$('waiver').checked){ $('waiverErr').hidden=false; ok=false; }
+    if(!ok){
+      $('formErr').textContent = msgs[0] || 'Some details are missing. Fix the highlighted fields and try again.';
+      $('formErr').hidden=false;
+      const first = document.querySelector('.invalid, .err:not([hidden])');
+      first && first.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    submitRegistration();
+  });
+
+  function runnerRow(r){
+    const timed = r.timed==='yes';
+    return {
+      name: r.name.trim(),
+      timed: timed ? 'Yes' : 'No',
+      age: timed ? String(r.age) : '',
+      gender: timed ? r.gender : '',
+      division: timed ? division(r.age, r.gender) : ''
+    };
+  }
+
+  function buildPayload(){
+    const base = {
+      formspreeUrl: FORMSPREE_URL,
+      _subject: 'New Puzzles 5K 2027 registration',
+      event: 'Puzzles 5K Festival 2027',
+      registration_type: type,
+      waiver_agreed: 'Yes',
+      submitted_at: new Date().toISOString()
+    };
+    if(type==='individual'){
+      const r = runnerRow({name:$('iFirst').value+' '+$('iLast').value, timed:iTimed, age:$('iAge').value, gender:$('iGender').value});
+      return Object.assign(base, {
+        first_name: $('iFirst').value.trim(),
+        last_name: $('iLast').value.trim(),
+        email: $('iEmail').value.trim(),
+        phone: $('iPhone').value.trim(),
+        timed: r.timed, age: r.age, gender: r.gender, division: r.division,
+        runner_count: 1,
+        runners: [r]
+      });
+    }
+    const list = runners.filter(r=>r.name.trim()).map(runnerRow);
+    return Object.assign(base, {
+      group_name: $('gName').value.trim(),
+      contact_name: $('gContact').value.trim(),
+      email: $('gEmail').value.trim(),
+      phone: $('gPhone').value.trim(),
+      runner_count: list.length,
+      timed_count: list.filter(r=>r.timed==='Yes').length,
+      runners_list: list.map((r,i)=>`${i+1}. ${r.name} (${r.timed==='Yes' ? `timed, ${r.age}, ${r.gender}, ${r.division}` : 'untimed'})`).join('\n'),
+      runners: list
+    });
+  }
+
+  async function submitRegistration(){
+    const btn = $('submitBtn');
+    btn.disabled = true; btn.textContent = 'Redirecting to secure payment…';
+    try{
+      const data = buildPayload();
+      const saveRes = await fetch(`${API_BASE}/save-registration`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ type:'5k_2027', data })
+      });
+      if(!saveRes.ok) throw new Error('save');
+      const { registrationId } = await saveRes.json();
+
+      const sessRes = await fetch(`${API_BASE}/create-5k-2027-session`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ registrationId })
+      });
+      const sess = await sessRes.json().catch(()=>({}));
+      if(!sessRes.ok || !sess.url) throw new Error(sess.error || 'session');
+
+      // Lets the success page show what was registered
+      try{ sessionStorage.setItem('p5k2027', JSON.stringify({ type, email:data.email, group_name:data.group_name||'', runners:data.runners })); }catch(_){}
+      window.location.href = sess.url;
+    }catch(err){
+      console.error(err);
+      $('formErr').textContent = "We couldn't start checkout. Please try again in a moment, or call (914) 589-1332 if it keeps happening.";
+      $('formErr').hidden = false;
+      btn.disabled = false; btn.textContent = 'Continue to payment';
+    }
+  }
+
+  tally();
+})();
+</script>
+
+    </div>
   </section>
+
+  <!-- ========================================= -->
+  <!-- CONTACT -->
+  <!-- ========================================= -->
+  <section class="px-6 py-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-[#1E6FC8]">Questions? We'd love to help.</h2>
+      <p class="mt-3 text-gray-600">
+        <a href="tel:9145891332" class="font-semibold text-[#1E6FC8]">(914) 589-1332</a> ·
+        <a href="https://www.instagram.com/puzzles.community" class="font-semibold text-[#1E6FC8]">@Puzzles.community</a>
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-5 mt-10">
+      <a href="events-and-programs.html" class="bg-[#8ED1FF] hover:bg-[#76c4f7] text-[#1E6FC8] px-8 py-4 rounded-full font-semibold transition">See Current Events</a>
+      <a href="index.html" class="bg-white border-2 border-[#8ED1FF] text-[#1E6FC8] px-8 py-4 rounded-full font-semibold transition hover:bg-[#EAF6FF]">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- Register buttons above jump to the form and preselect Individual or Group -->
+  <script>
+    document.querySelectorAll('[data-reg-type]').forEach(function(link){
+      link.addEventListener('click', function(){
+        var radio = document.getElementById(link.dataset.regType === 'group' ? 'typeGrp' : 'typeInd');
+        if (radio && !radio.checked && !document.getElementById('regForm').hidden) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
