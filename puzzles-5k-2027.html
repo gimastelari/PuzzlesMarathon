@@ -21,6 +21,20 @@
     h1,h2,h3{ font-family:'Fredoka',sans-serif; }
     .floating-puzzle{ position:absolute; opacity:0.08; z-index:0; pointer-events:none; }
     section[id]{ scroll-margin-top:110px; }
+
+    /* 2026 photo mosaic */
+    .mosaic{ display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; gap:14px; }
+    .mosaic figure{ position:relative; margin:0; overflow:hidden; border-radius:22px; box-shadow:0 10px 28px rgba(30,111,200,.12); }
+    .mosaic img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+    .mosaic figure:hover img{ transform:scale(1.05); }
+    .mosaic .big{ grid-column:span 2; grid-row:span 2; }
+    .mosaic .wide{ grid-column:span 2; }
+    @media (min-width:768px){
+      .mosaic{ grid-template-columns:repeat(4,1fr); grid-auto-rows:210px; }
+    }
+    .photo-tag{ position:absolute; left:14px; bottom:14px; background:rgba(255,255,255,.92); color:#1E6FC8;
+                font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+                padding:6px 12px; border-radius:999px; }
   </style>
 
   <!-- ========================================= -->
@@ -182,6 +196,12 @@
         </a>
       </div>
     </div>
+
+    <figure class="relative z-10 max-w-5xl mx-auto mt-14 rounded-[32px] overflow-hidden shadow-2xl">
+      <img src="assets/img/5k-2026/race-start.jpg" alt="Runners surging off the start line at the 2026 Puzzles 5K"
+           class="w-full h-[260px] md:h-[440px] object-cover">
+      <figcaption class="photo-tag">And they're off · Puzzles 5K 2026</figcaption>
+    </figure>
   </section>
 
   <!-- ========================================= -->
@@ -210,6 +230,39 @@
   </section>
 
   <!-- ========================================= -->
+  <!-- LOOK BACK AT 2026 -->
+  <!-- ========================================= -->
+  <section id="look-back" class="px-6 pt-20">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-center text-[#D84B4B] font-semibold uppercase tracking-[0.2em] text-sm">Look back at 2026</p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-bold text-center text-[#1E6FC8]">Last Year Was Just the Beginning</h2>
+      <p class="text-center text-gray-600 mt-3 max-w-2xl mx-auto">
+        900 runners, walkers, families and furry friends filled the streets of Danbury for our very first
+        Puzzles 5K. The cheers, the signs, the high-fives at the finish line. This year, we're doing it bigger.
+      </p>
+
+      <div class="mosaic mt-12">
+        <figure class="big">
+          <img src="assets/img/5k-2026/arms-up.jpg" alt="A runner in a Puzzles 5K 2026 shirt throwing both arms up in celebration" loading="lazy">
+          <figcaption class="photo-tag">Pure joy</figcaption>
+        </figure>
+        <figure><img src="assets/img/5k-2026/celebrating-runner.jpg" alt="A smiling runner cheering mid-race with his phone in hand" loading="lazy"></figure>
+        <figure><img src="assets/img/5k-2026/holding-hands.jpg" alt="A young runner holding hands with an adult as they run together" loading="lazy"></figure>
+        <figure><img src="assets/img/5k-2026/dog-runner.jpg" alt="A happy dog wearing a puzzle-piece bandana trotting along the course" loading="lazy"></figure>
+        <figure><img src="assets/img/5k-2026/peace-sign.jpg" alt="A runner flashing a peace sign while racing" loading="lazy"></figure>
+        <figure class="wide">
+          <img src="assets/img/5k-2026/strong-minds-sign.jpg" alt="A supporter holding a hand-painted Strong Minds sign" loading="lazy">
+          <figcaption class="photo-tag">Strong minds, strong community</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="assets/img/5k-2026/cheer-squad.jpg" alt="Kids in matching shirts cheering runners on with pom-poms" loading="lazy">
+          <figcaption class="photo-tag">The best cheer squad in Danbury</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
   <!-- WAYS TO RUN -->
   <!-- ========================================= -->
   <section id="ways-to-run" class="px-6 py-20">
@@ -220,6 +273,8 @@
       <div class="grid md:grid-cols-2 gap-8 mt-12">
 
         <div class="bg-white rounded-[28px] shadow-xl p-8 md:p-10 flex flex-col border-t-8 border-[#1E6FC8]">
+          <img src="assets/img/5k-2026/finish-clock.jpg" alt="A young runner approaching the finish-line clock at the 2026 race" loading="lazy"
+               class="w-full h-48 object-cover rounded-2xl mb-6">
           <div class="text-4xl">🏃</div>
           <h3 class="mt-4 text-2xl font-bold text-[#1E6FC8]">Individual</h3>
           <p class="mt-1 text-sm font-semibold text-[#D84B4B]">$20 early bird through Jan 31, then $25</p>
@@ -237,6 +292,8 @@
         </div>
 
         <div class="bg-white rounded-[28px] shadow-xl p-8 md:p-10 flex flex-col border-t-8 border-[#D84B4B]">
+          <img src="assets/img/5k-2026/family-team.jpg" alt="A family running together in matching Puzzles 5K 2026 shirts" loading="lazy"
+               class="w-full h-48 object-cover rounded-2xl mb-6">
           <div class="text-4xl">👨‍👩‍👧‍👦</div>
           <h3 class="mt-4 text-2xl font-bold text-[#D84B4B]">Running Group</h3>
           <p class="mt-1 text-sm font-semibold text-[#1E6FC8]">$20 per runner</p>
@@ -269,8 +326,14 @@
   <!-- RACE DAY SCHEDULE -->
   <!-- ========================================= -->
   <section id="schedule" class="px-6 py-16 bg-white">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-3xl md:text-4xl font-bold text-center text-[#1E6FC8]">Race Day Schedule</h2>
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+    <figure class="relative order-last lg:order-first rounded-[28px] overflow-hidden shadow-xl">
+      <img src="assets/img/5k-2026/start-line-crowd.jpg" alt="Hundreds of runners lined up at the 2026 start line beside a Danbury fire truck" loading="lazy"
+           class="w-full h-72 lg:h-[520px] object-cover">
+      <figcaption class="photo-tag">Race morning · 2026</figcaption>
+    </figure>
+    <div>
+      <h2 class="text-3xl md:text-4xl font-bold text-center lg:text-left text-[#1E6FC8]">Race Day Schedule</h2>
       <div class="mt-10 divide-y divide-gray-100">
         <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">10:00 AM</span><span>Gates open</span></div>
         <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">10:45 AM</span><span>Ribbon cutting</span></div>
@@ -280,6 +343,7 @@
         <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">2:00 PM</span><span>Awards</span></div>
         <div class="flex gap-6 py-4"><span class="w-28 shrink-0 font-semibold text-[#1E6FC8]">5:00 PM</span><span>Closing remarks</span></div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -350,6 +414,15 @@
         <div class="rounded-2xl p-5 bg-[#EFE6FA]"><div class="text-3xl">🐐</div><p class="mt-2 font-semibold">Petting Zoo</p><p class="text-xs text-gray-600 mt-1">Meet, feed &amp; make memories</p></div>
         <div class="rounded-2xl p-5 bg-[#FFEBDD]"><div class="text-3xl">🧘</div><p class="mt-2 font-semibold">Sensory Zone</p><p class="text-xs text-gray-600 mt-1">A calm space for all</p></div>
       </div>
+
+      <div class="grid sm:grid-cols-3 gap-5 mt-10">
+        <img src="assets/img/5k-2026/piggyback.jpg" alt="A child riding on a parent's shoulders at the 2026 festival" loading="lazy"
+             class="w-full h-64 object-cover rounded-[24px] shadow-lg">
+        <img src="assets/img/5k-2026/pom-poms.jpg" alt="A smiling kid surrounded by gold and maroon pom-poms" loading="lazy"
+             class="w-full h-64 object-cover rounded-[24px] shadow-lg">
+        <img src="assets/img/5k-2026/first-responders.jpg" alt="Community members and first responders posing in front of a fire truck at the 2026 race" loading="lazy"
+             class="w-full h-64 object-cover rounded-[24px] shadow-lg">
+      </div>
     </div>
   </section>
 
@@ -373,9 +446,26 @@
       </div>
 
       <div>
-        <img src="assets/img/puzzles-5k-2027-flyer.png" alt="Puzzles 5K Festival 2027 flyer: Saturday, May 15, 2027 at Candlewood Lake, Danbury CT"
-             class="w-full max-w-md mx-auto rounded-[28px] shadow-xl">
+        <!-- Photo from the 2026 race (the 2027 flyer image, assets/img/puzzles-5k-2027-flyer.png, was never added to the repo) -->
+        <figure class="relative max-w-md mx-auto rotate-2 rounded-[28px] overflow-hidden shadow-xl border-8 border-white">
+          <img src="assets/img/5k-2026/inclusion-sign.jpg" alt="A supporter in a Puzzles 5K 2026 shirt holding up a hand-painted Inclusion sign" loading="lazy"
+               class="w-full h-[420px] object-cover object-top">
+        </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- ========================================= -->
+  <!-- 2027 HYPE BANNER -->
+  <!-- ========================================= -->
+  <section class="relative h-[340px] md:h-[420px] overflow-hidden">
+    <img src="assets/img/5k-2026/start-line-runners.jpg" alt="Runners of all ages packed together at the 2026 start line" loading="lazy"
+         class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#185AA6]/90 via-[#1E6FC8]/70 to-transparent"></div>
+    <div class="relative z-10 h-full max-w-6xl mx-auto px-6 flex flex-col justify-center text-white">
+      <p class="uppercase tracking-[0.2em] text-sm font-semibold text-[#FFE26A]">May 15, 2027</p>
+      <h2 class="mt-3 text-3xl md:text-5xl font-bold max-w-xl">Your spot on the start line is waiting.</h2>
+      <p class="mt-4 max-w-lg text-white/90">Run it, walk it, or bring the whole crew. Let's make year two even bigger.</p>
     </div>
   </section>
 
