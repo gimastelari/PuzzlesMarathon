@@ -13,14 +13,14 @@
 
   <style>
     :root{
-      --navy:      #0B3C6D;
-      --blue:      #2F6FCB;
-      --blue-dark: #2558A6;
+      --navy:      #1E6FC8;
+      --blue:      #3384D8;
+      --blue-dark: #2A72C2;
       --cream:     #FFFDF8;
       --ink:       #16324F;
       --ink-soft:  #5B7085;
       --r-lg: 28px;
-      --shadow-md: 0 10px 28px rgba(11,60,109,.10);
+      --shadow-md: 0 10px 28px rgba(30,111,200,.10);
     }
     * { font-family:'Poppins',sans-serif; }
     body { background: var(--cream); color: var(--ink); }
@@ -31,13 +31,13 @@
 <body>
 
 <!-- HEADER -->
-<header class="bg-[#0B3C6D] py-5 sticky top-0 z-50 shadow-lg">
+<header class="bg-[#1E6FC8] py-5 sticky top-0 z-50 shadow-lg">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
     <a href="index.html">
       <img src="assets/img/logo.png" class="h-16 object-contain">
     </a>
     <a href="index.html"
-       class="bg-[#2F6FCB] hover:bg-[#2558A6] text-white px-6 py-3 rounded-full font-bold transition">
+       class="bg-[#3384D8] hover:bg-[#2A72C2] text-white px-6 py-3 rounded-full font-bold transition">
       Back to Home
     </a>
   </div>
@@ -45,7 +45,7 @@
 
 <!-- HERO -->
 <section class="max-w-7xl mx-auto px-4 py-16 text-center">
-  <h1 class="text-5xl font-bold mb-4 text-[#0B3C6D]">
+  <h1 class="text-5xl font-bold mb-4 text-[#1E6FC8]">
     Event Gallery 📸
   </h1>
 
@@ -77,7 +77,7 @@
       const card = document.createElement("div");
 
       card.className =
-        "bg-white rounded-[28px] shadow-[0_10px_28px_rgba(11,60,109,.10)] overflow-hidden";
+        "bg-white rounded-[28px] shadow-[0_10px_28px_rgba(30,111,200,.10)] overflow-hidden";
 
       card.innerHTML = `
         <img src="/gallery/${image}"
@@ -86,7 +86,7 @@
         <div class="p-4">
           <a href="/gallery/${image}"
              download
-             class="inline-block w-full text-center bg-[#2F6FCB] text-white px-4 py-3 rounded-full font-semibold hover:bg-[#2558A6] transition">
+             class="inline-block w-full text-center bg-[#3384D8] text-white px-4 py-3 rounded-full font-semibold hover:bg-[#2A72C2] transition">
             Download
           </a>
         </div>
